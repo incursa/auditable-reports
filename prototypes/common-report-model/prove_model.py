@@ -233,6 +233,97 @@ def compile_artifact(
             manifest_tables.append(table)
             manifest_blocks.append({"id": block_id, "type": "table", "tableId": block_id})
             used_items.add(block_id)
+        elif kind == "grouped-table":
+            shared_columns = require_array(block.get("columns"), f"grouped table {block_id} columns")
+            require(bool(shared_columns), f"grouped table {block_id} must have columns")
+            groups = require_array(block.get("groups"), f"grouped table {block_id} groups")
+            require(bool(groups), f"grouped table {block_id} must have explicit groups")
+            for raw_group in groups:
+                group = require_object(raw_group, f"grouped table {block_id} group")
+                group_id = require_id(group.get("id"), f"grouped table {block_id} group id")
+                group_title = require_text(group.get("title"), f"grouped table {block_id} group title")
+                dataset_id = require_id(group.get("dataset"), f"grouped table {block_id} group {group_id} dataset")
+                require(dataset_id in datasets, f"grouped table {block_id} group {group_id} references unknown dataset {dataset_id}")
+                heading_id = require_id(f"{block_id}_{group_id}_heading"[:64], "group heading id")
+                metric_id = require_id(f"{block_id}_{group_id}_subtotal"[:64], "group subtotal id")
+                table_id = require_id(f"{block_id}_{group_id}_detail"[:64], "group detail id")
+                for derived_id in (heading_id, metric_id, table_id):
+                    require(derived_id not in used_blocks, f"duplicate derived block id: {derived_id}")
+
+                heading: dict[str, Any] = {
+                    "id": heading_id,
+                    "type": "markdown",
+                    "body": f"## {group_title}\n{group.get('description', '')}".strip(),
+                    "keepTogether": True,
+                }
+                if source_id:
+                    heading["sourceId"] = source_id
+                manifest_blocks.append(heading)
+
+                card_ids: list[str] = []
+                for measure_id in require_array(group.get("measureIds"), f"grouped table {block_id} group {group_id} measureIds"):
+                    require(measure_id in measures, f"grouped table {block_id} group {group_id} references unknown measure {measure_id}")
+                    measure = measures[measure_id]
+                    card_id = require_id(f"{metric_id}_{measure_id}"[:64], "group subtotal card id")
+                    require(card_id not in used_items, f"duplicate item id: {card_id}")
+                    manifest_cards.append({
+                        "id": card_id,
+                        "description": measure.get("description", measure["label"]),
+                        "dataset": measure["dataset"],
+                        "sourceId": source_id,
+                        "metrics": [{
+                            "label": measure["label"],
+                            "field": measure["field"],
+                            "format": measure.get("format", "number"),
+                            **({"signed": True} if measure.get("signed") is True else {}),
+                        }],
+                    })
+                    card_ids.append(card_id)
+                    used_items.add(card_id)
+                require(bool(card_ids), f"grouped table {block_id} group {group_id} needs prepared subtotal measures")
+                manifest_blocks.append({"id": metric_id, "type": "metric-strip", "cardIds": card_ids, "keepTogether": True})
+
+                compiled_columns: list[dict[str, Any]] = []
+                for raw_column in shared_columns:
+                    column = require_object(raw_column, f"grouped table {block_id} column")
+                    field = require_text(column.get("field"), f"grouped table {block_id} column field")
+                    require(all(field in row for row in datasets[dataset_id]),
+                            f"grouped table {block_id} group {group_id} field {field} is not present in every row")
+                    compiled_column: dict[str, Any] = {
+                        "field": field,
+                        "label": require_text(column.get("label"), f"grouped table {block_id} column label"),
+                    }
+                    format_name = column.get("format")
+                    if format_name:
+                        require(format_name in FORMATS, f"grouped table {block_id} column {field} format is unsupported")
+                        compiled_column["type" if format_name in {"text", "date"} else "format"] = format_name
+                    if column.get("role"):
+                        compiled_column["role"] = require_text(column["role"], f"grouped table {block_id} column role")
+                    compiled_columns.append(compiled_column)
+                table: dict[str, Any] = {
+                    "id": table_id,
+                    "title": f"{group_title} detail",
+                    "subtitle": require_text(group.get("subtotalLabel"), f"grouped table {block_id} group {group_id} subtotalLabel"),
+                    "showDescription": True,
+                    "dataset": dataset_id,
+                    "sourceId": source_id,
+                    "kind": block.get("tableKind", "standard"),
+                    "density": block.get("density", "spacious"),
+                    "layout": "full",
+                    "columns": compiled_columns,
+                }
+                initial_sort = block.get("initialSort")
+                if initial_sort:
+                    sort = require_object(initial_sort, f"grouped table {block_id} initialSort")
+                    field = require_text(sort.get("field"), f"grouped table {block_id} sort field")
+                    require(field in {column["field"] for column in compiled_columns},
+                            f"grouped table {block_id} sort field must be displayed")
+                    require(sort.get("direction") in {"asc", "desc"}, f"grouped table {block_id} sort direction must be asc or desc")
+                    table["defaultSort"] = {"field": field, "direction": sort["direction"]}
+                manifest_tables.append(table)
+                manifest_blocks.append({"id": table_id, "type": "table", "tableId": table_id})
+                used_items.add(table_id)
+                used_blocks.update({heading_id, metric_id, table_id})
         elif kind == "visualization":
             require(block.get("visualizationVersion") == VISUALIZATION_VERSION,
                     f"visualization {block_id} version must be {VISUALIZATION_VERSION}")

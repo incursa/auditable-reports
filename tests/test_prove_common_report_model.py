@@ -10,6 +10,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 PROOF = ROOT / "prototypes" / "common-report-model" / "prove_model.py"
 FIXTURE = ROOT / "prototypes" / "common-report-model" / "fixtures" / "basic"
+DELIVERY_FIXTURE = ROOT / "prototypes" / "common-report-model" / "fixtures" / "delivery-operations"
 SPEC = importlib.util.spec_from_file_location("prove_common_report_model", PROOF)
 assert SPEC and SPEC.loader
 MODULE = importlib.util.module_from_spec(SPEC)
@@ -84,6 +85,35 @@ class CommonReportModelProofTests(unittest.TestCase):
         definition["content"][3]["tableAlternative"]["dataset"] = "workstreams"
         with self.assertRaisesRegex(MODULE.ModelError, "tableAlternative must use the same prepared dataset"):
             MODULE.compile_artifact(definition, self.prepared, "responsive")
+
+    def test_delivery_profiles_share_content_and_expand_prepared_groups(self) -> None:
+        definition = json.loads((DELIVERY_FIXTURE / "definition.json").read_text(encoding="utf-8"))
+        prepared = json.loads((DELIVERY_FIXTURE / "prepared-data.json").read_text(encoding="utf-8"))
+        responsive = MODULE.compile_artifact(definition, prepared, "responsive")
+        paginated = MODULE.compile_artifact(definition, prepared, "paginated")
+        for key in ("manifest", "snapshot", "sources"):
+            self.assertEqual(responsive[key], paginated[key])
+        project_rows = sum(
+            len(responsive["snapshot"]["datasets"][f"{region}_projects"])
+            for region in ("north", "south", "central", "west")
+        )
+        self.assertEqual(112, project_rows)
+        detail_tables = [table for table in responsive["manifest"]["tables"] if table["id"].endswith("_detail")]
+        self.assertEqual(4, len(detail_tables))
+        self.assertTrue(all(len(responsive["snapshot"]["datasets"][table["dataset"]]) == 28 for table in detail_tables))
+        subtotal_blocks = [block for block in responsive["manifest"]["blocks"] if block["id"].endswith("_subtotal")]
+        self.assertEqual(4, len(subtotal_blocks))
+
+    def test_delivery_subtotals_are_saved_measure_values(self) -> None:
+        prepared = json.loads((DELIVERY_FIXTURE / "prepared-data.json").read_text(encoding="utf-8"))
+        for region in ("north", "south", "central", "west"):
+            summary = prepared["datasets"][f"{region}_summary"]
+            self.assertEqual(1, len(summary))
+            for suffix, field in (("budget", "budget"), ("forecast", "forecast"), ("variance", "variance")):
+                measure = prepared["measures"][f"{region}_{suffix}"]
+                self.assertEqual(f"{region}_summary", measure["dataset"])
+                self.assertEqual(field, measure["field"])
+                self.assertIn(field, summary[0])
 
 
 if __name__ == "__main__":
