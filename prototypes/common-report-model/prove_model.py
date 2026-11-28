@@ -1,0 +1,308 @@
+#!/usr/bin/env python3
+"""Bounded draft common-report-model proof; not a production compiler."""
+
+from __future__ import annotations
+
+import argparse
+from copy import deepcopy
+import json
+from pathlib import Path
+import re
+from typing import Any
+
+
+MODEL_VERSION = "common-report-model.draft-0"
+DATA_VERSION = "report-prepared-data.draft-0"
+ID_PATTERN = re.compile(r"^[a-z][a-z0-9_-]{0,63}$")
+FORMATS = {"number", "currency", "percent", "text", "date"}
+TARGETS = {"responsive-html", "paginated", "spreadsheet", "embedded-app"}
+REPORT_CONFIG_DEFAULTS = {
+    "documentType": "report",
+    "orientation": "landscape",
+    "pageSize": "Letter",
+    "sourceDisplay": "visible",
+    "dateDisplay": "timestamp",
+    "pdfName": "report.pdf",
+}
+
+
+class ModelError(ValueError):
+    """A deterministic draft-model validation failure."""
+
+
+def require(condition: bool, message: str) -> None:
+    if not condition:
+        raise ModelError(message)
+
+
+def require_id(value: Any, label: str) -> str:
+    require(isinstance(value, str) and bool(ID_PATTERN.fullmatch(value)), f"{label} must be a stable lowercase id")
+    return value
+
+
+def require_object(value: Any, label: str) -> dict[str, Any]:
+    require(isinstance(value, dict), f"{label} must be an object")
+    return value
+
+
+def require_array(value: Any, label: str) -> list[Any]:
+    require(isinstance(value, list), f"{label} must be an array")
+    return value
+
+
+def require_text(value: Any, label: str) -> str:
+    require(isinstance(value, str) and bool(value.strip()), f"{label} must be non-empty text")
+    return value
+
+
+def validate_prepared(prepared: dict[str, Any]) -> None:
+    require(prepared.get("packageVersion") == DATA_VERSION, f"packageVersion must be {DATA_VERSION}")
+    require_text(prepared.get("generatedAt"), "prepared.generatedAt")
+    require_text(prepared.get("status"), "prepared.status")
+    datasets = require_object(prepared.get("datasets"), "prepared.datasets")
+    require(bool(datasets), "prepared.datasets must not be empty")
+    for dataset_id, rows in datasets.items():
+        require_id(dataset_id, "dataset id")
+        rows = require_array(rows, f"dataset {dataset_id}")
+        require(all(isinstance(row, dict) for row in rows), f"dataset {dataset_id} rows must be objects")
+
+    sources = require_array(prepared.get("sources"), "prepared.sources")
+    require(bool(sources), "prepared.sources must not be empty")
+    source_ids: set[str] = set()
+    for source in sources:
+        source = require_object(source, "source")
+        source_id = require_id(source.get("id"), "source id")
+        require(source_id not in source_ids, f"duplicate source id: {source_id}")
+        require_text(source.get("label"), f"source {source_id} label")
+        require_text(source.get("path"), f"source {source_id} path")
+        source_ids.add(source_id)
+
+    measures = require_object(prepared.get("measures", {}), "prepared.measures")
+    for measure_id, measure in measures.items():
+        require_id(measure_id, "measure id")
+        measure = require_object(measure, f"measure {measure_id}")
+        dataset_id = require_id(measure.get("dataset"), f"measure {measure_id} dataset")
+        require(dataset_id in datasets, f"measure {measure_id} references unknown dataset {dataset_id}")
+        rows = datasets[dataset_id]
+        require(len(rows) == 1, f"measure {measure_id} dataset {dataset_id} must contain exactly one evaluated row")
+        field = require_text(measure.get("field"), f"measure {measure_id} field")
+        require(field in rows[0], f"measure {measure_id} field {field} is missing from {dataset_id}")
+        format_name = measure.get("format", "number")
+        require(format_name in FORMATS - {"text", "date"}, f"measure {measure_id} format is unsupported")
+        require_text(measure.get("label"), f"measure {measure_id} label")
+        context = require_array(measure.get("evaluationContext", []), f"measure {measure_id} evaluationContext")
+        values = require_object(prepared.get("parameterValues", {}), "prepared.parameterValues")
+        missing = [name for name in context if name not in values]
+        require(not missing, f"measure {measure_id} is missing parameter values: {', '.join(missing)}")
+
+
+def selected_profile(definition: dict[str, Any], profile_id: str) -> dict[str, Any]:
+    profiles = require_object(definition.get("profiles"), "definition.profiles")
+    require(profile_id in profiles, f"unknown profile: {profile_id}")
+    profile = require_object(profiles[profile_id], f"profile {profile_id}")
+    require(profile.get("target") in TARGETS, f"profile {profile_id} has an unsupported target")
+    require(profile.get("unsupported") in {"error", "omit-with-note", "static-fallback", "table-fallback", "host-action"},
+            f"profile {profile_id} has an unsupported fallback policy")
+    capabilities = require_array(profile.get("capabilities"), f"profile {profile_id} capabilities")
+    require(all(isinstance(item, str) and item for item in capabilities), f"profile {profile_id} capabilities must be strings")
+    return profile
+
+
+def validate_requirements(block: dict[str, Any], profile: dict[str, Any]) -> None:
+    required = require_array(block.get("requires", []), f"block {block.get('id', '?')} requires")
+    capabilities = set(profile["capabilities"])
+    missing = sorted(set(required) - capabilities)
+    if missing:
+        policy = profile["unsupported"]
+        raise ModelError(
+            f"block {block.get('id', '?')} requires unsupported capabilities for target "
+            f"{profile['target']}: {', '.join(missing)} (policy: {policy})"
+        )
+
+
+def compile_artifact(
+    definition: dict[str, Any],
+    prepared: dict[str, Any],
+    profile_id: str,
+) -> dict[str, Any]:
+    require(definition.get("modelVersion") == MODEL_VERSION, f"modelVersion must be {MODEL_VERSION}")
+    require_id(definition.get("id"), "definition.id")
+    title = require_text(definition.get("title"), "definition.title")
+    description = require_text(definition.get("description"), "definition.description")
+    validate_prepared(prepared)
+    profile = selected_profile(definition, profile_id)
+
+    datasets = deepcopy(prepared["datasets"])
+    sources = deepcopy(prepared["sources"])
+    source_ids = {source["id"] for source in sources}
+    measures = prepared.get("measures", {})
+    manifest_cards: list[dict[str, Any]] = []
+    manifest_tables: list[dict[str, Any]] = []
+    manifest_blocks: list[dict[str, Any]] = [
+        {"id": "title", "type": "markdown", "body": f"# {title}"}
+    ]
+    used_blocks = {"title"}
+    used_items: set[str] = set()
+
+    for raw in require_array(definition.get("content"), "definition.content"):
+        block = require_object(raw, "content block")
+        block_id = require_id(block.get("id"), "block id")
+        require(block_id not in used_blocks, f"duplicate block id: {block_id}")
+        validate_requirements(block, profile)
+        kind = block.get("kind")
+        source_id = block.get("sourceId")
+        if source_id is not None:
+            require(source_id in source_ids, f"block {block_id} references unknown source {source_id}")
+
+        if kind == "narrative":
+            compiled: dict[str, Any] = {
+                "id": block_id,
+                "type": "markdown",
+                "body": require_text(block.get("markdown"), f"block {block_id} markdown"),
+            }
+            if source_id:
+                compiled["sourceId"] = source_id
+            manifest_blocks.append(compiled)
+        elif kind == "metrics":
+            card_ids: list[str] = []
+            for measure_id in require_array(block.get("measureIds"), f"block {block_id} measureIds"):
+                require(measure_id in measures, f"block {block_id} references unknown measure {measure_id}")
+                measure = measures[measure_id]
+                card_id = require_id(f"{block_id}_{measure_id}"[:64], "card id")
+                require(card_id not in used_items, f"duplicate item id: {card_id}")
+                card: dict[str, Any] = {
+                    "id": card_id,
+                    "description": measure.get("description", measure["label"]),
+                    "dataset": measure["dataset"],
+                    "sourceId": source_id,
+                    "metrics": [{
+                        "label": measure["label"],
+                        "field": measure["field"],
+                        "format": measure.get("format", "number"),
+                    }],
+                }
+                if measure.get("signed") is True:
+                    card["metrics"][0]["signed"] = True
+                manifest_cards.append(card)
+                card_ids.append(card_id)
+                used_items.add(card_id)
+            require(bool(card_ids), f"block {block_id} must reference at least one measure")
+            manifest_blocks.append({"id": block_id, "type": "metric-strip", "cardIds": card_ids})
+        elif kind == "table":
+            dataset_id = require_id(block.get("dataset"), f"table {block_id} dataset")
+            require(dataset_id in datasets, f"table {block_id} references unknown dataset {dataset_id}")
+            columns: list[dict[str, Any]] = []
+            for raw_column in require_array(block.get("columns"), f"table {block_id} columns"):
+                column = require_object(raw_column, f"table {block_id} column")
+                field = require_text(column.get("field"), f"table {block_id} column field")
+                require(all(field in row for row in datasets[dataset_id]), f"table {block_id} field {field} is not present in every row")
+                compiled_column: dict[str, Any] = {"field": field, "label": require_text(column.get("label"), f"table {block_id} column label")}
+                format_name = column.get("format")
+                if format_name:
+                    require(format_name in FORMATS, f"table {block_id} column {field} format is unsupported")
+                    if format_name in {"text", "date"}:
+                        compiled_column["type"] = format_name
+                    else:
+                        compiled_column["format"] = format_name
+                if column.get("role"):
+                    compiled_column["role"] = require_text(column["role"], f"table {block_id} column role")
+                columns.append(compiled_column)
+            require(bool(columns), f"table {block_id} must have columns")
+            table: dict[str, Any] = {
+                "id": block_id,
+                "title": require_text(block.get("title"), f"table {block_id} title"),
+                "dataset": dataset_id,
+                "sourceId": source_id,
+                "kind": block.get("tableKind", "standard"),
+                "density": block.get("density", "spacious"),
+                "layout": "full",
+                "columns": columns,
+            }
+            if block.get("subtitle"):
+                table["subtitle"] = require_text(block["subtitle"], f"table {block_id} subtitle")
+                table["showDescription"] = True
+            if block.get("initialSort"):
+                sort = require_object(block["initialSort"], f"table {block_id} initialSort")
+                field = require_text(sort.get("field"), f"table {block_id} sort field")
+                require(field in {column["field"] for column in columns}, f"table {block_id} sort field must be displayed")
+                require(sort.get("direction") in {"asc", "desc"}, f"table {block_id} sort direction must be asc or desc")
+                table["defaultSort"] = {"field": field, "direction": sort["direction"]}
+            manifest_tables.append(table)
+            manifest_blocks.append({"id": block_id, "type": "table", "tableId": block_id})
+            used_items.add(block_id)
+        elif kind == "visualization":
+            raise ModelError(f"block {block_id} visualization lowering is reserved for RPT-C03")
+        else:
+            raise ModelError(f"block {block_id} has unsupported kind: {kind}")
+
+        used_blocks.add(block_id)
+
+    require(len(manifest_blocks) > 1, "definition.content must not be empty")
+    config = deepcopy(REPORT_CONFIG_DEFAULTS)
+    config.update(profile.get("artifactReportConfig", {}))
+    require(config["orientation"] in {"portrait", "landscape"}, "artifactReportConfig orientation is unsupported")
+    require(config["pageSize"] in {"Letter", "Legal", "A4"}, "artifactReportConfig pageSize is unsupported")
+
+    compact_sources = [
+        {key: source[key] for key in ("id", "label", "path") if key in source}
+        for source in sources
+    ]
+    artifact: dict[str, Any] = {
+        "surface": "report",
+        "reportConfig": config,
+        "manifest": {
+            "version": 1,
+            "surface": "report",
+            "title": title,
+            "description": description,
+            "generatedAt": prepared["generatedAt"],
+            "cards": manifest_cards,
+            "charts": [],
+            "tables": manifest_tables,
+            "sources": compact_sources,
+            "blocks": manifest_blocks,
+        },
+        "snapshot": {
+            "version": 1,
+            "generatedAt": prepared["generatedAt"],
+            "status": prepared["status"],
+            "datasets": datasets,
+        },
+        "sources": sources,
+    }
+    if prepared.get("evidence") is not None:
+        artifact["evidence"] = deepcopy(prepared["evidence"])
+    return artifact
+
+
+def load_json(path: Path) -> dict[str, Any]:
+    value = json.loads(path.read_text(encoding="utf-8"))
+    require(isinstance(value, dict), f"{path} must contain a JSON object")
+    return value
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--definition", required=True)
+    parser.add_argument("--prepared-data", required=True)
+    parser.add_argument("--profile", required=True)
+    parser.add_argument("--output", required=True)
+    args = parser.parse_args()
+
+    try:
+        artifact = compile_artifact(
+            load_json(Path(args.definition)),
+            load_json(Path(args.prepared_data)),
+            args.profile,
+        )
+    except (OSError, json.JSONDecodeError, ModelError) as exc:
+        parser.error(str(exc))
+    output = Path(args.output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(artifact, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+

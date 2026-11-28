@@ -1,0 +1,69 @@
+{
+  "modelVersion": "common-report-model.draft-0",
+  "id": "basic_delivery_health",
+  "title": "Basic delivery health",
+  "description": "Synthetic bounded common-model proof.",
+  "content": [
+    {
+      "id": "executive_summary",
+      "kind": "narrative",
+      "markdown": "## Executive Summary\nThe same reviewed values and reading order are compiled for responsive and paginated profiles.",
+      "sourceId": "delivery_snapshot",
+      "requires": ["content.narrative"]
+    },
+    {
+      "id": "summary_metrics",
+      "kind": "metrics",
+      "measureIds": ["forecast_total", "variance_total"],
+      "sourceId": "delivery_snapshot",
+      "requires": ["content.metrics"]
+    },
+    {
+      "id": "workstreams",
+      "kind": "table",
+      "title": "Workstream forecast",
+      "subtitle": "Prepared values; no renderer calculations.",
+      "dataset": "workstreams",
+      "sourceId": "delivery_snapshot",
+      "columns": [
+        { "field": "workstream", "label": "Workstream", "format": "text", "role": "item" },
+        { "field": "budget", "label": "Budget", "format": "currency", "role": "amount" },
+        { "field": "forecast", "label": "Forecast", "format": "currency", "role": "amount" },
+        { "field": "variance", "label": "Variance", "format": "currency", "role": "amount" }
+      ],
+      "initialSort": { "field": "workstream", "direction": "asc" },
+      "requires": ["table.basic"]
+    }
+  ],
+  "profiles": {
+    "responsive": {
+      "target": "responsive-html",
+      "unsupported": "error",
+      "capabilities": ["content.narrative", "content.metrics", "table.basic"],
+      "viewport": { "minimumWidthPx": 390 },
+      "tables": { "wideBehavior": "horizontal-scroll", "stickyHeader": true },
+      "artifactReportConfig": { "orientation": "portrait", "pageSize": "Letter" }
+    },
+    "paginated": {
+      "target": "paginated",
+      "unsupported": "error",
+      "capabilities": ["content.narrative", "content.metrics", "table.basic", "pagination.running-content"],
+      "page": { "size": "Letter", "orientation": "landscape" },
+      "tables": { "repeatHeader": true, "keepGroup": "if-possible" },
+      "artifactReportConfig": { "orientation": "landscape", "pageSize": "Letter" }
+    },
+    "spreadsheet": {
+      "target": "spreadsheet",
+      "unsupported": "error",
+      "capabilities": ["content.narrative", "content.metrics", "table.basic"],
+      "sheets": { "summary": "Summary", "sources": "Sources" }
+    },
+    "embedded": {
+      "target": "embedded-app",
+      "unsupported": "host-action",
+      "capabilities": ["content.narrative", "content.metrics", "table.basic"],
+      "host": { "sourceAction": "open-source-record" }
+    }
+  }
+}
+

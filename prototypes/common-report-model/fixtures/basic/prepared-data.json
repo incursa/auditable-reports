@@ -1,0 +1,50 @@
+{
+  "packageVersion": "report-prepared-data.draft-0",
+  "generatedAt": "2026-11-28T20:00:00Z",
+  "status": "complete",
+  "parameterValues": {
+    "as_of_date": "2026-11-28",
+    "portfolio": "Synthetic delivery portfolio"
+  },
+  "datasets": {
+    "summary": [
+      { "budget": 2500000, "forecast": 2630000, "variance": 130000 }
+    ],
+    "workstreams": [
+      { "workstream": "Applications", "budget": 900000, "forecast": 940000, "variance": 40000 },
+      { "workstream": "Data", "budget": 750000, "forecast": 800000, "variance": 50000 },
+      { "workstream": "Operations", "budget": 850000, "forecast": 890000, "variance": 40000 }
+    ]
+  },
+  "measures": {
+    "forecast_total": {
+      "dataset": "summary",
+      "field": "forecast",
+      "label": "Forecast",
+      "format": "currency",
+      "unit": "USD",
+      "description": "Prepared portfolio forecast.",
+      "evaluationContext": ["as_of_date", "portfolio"]
+    },
+    "variance_total": {
+      "dataset": "summary",
+      "field": "variance",
+      "label": "Variance",
+      "format": "currency",
+      "unit": "USD",
+      "signed": true,
+      "description": "Prepared portfolio forecast variance.",
+      "evaluationContext": ["as_of_date", "portfolio"]
+    }
+  },
+  "sources": [
+    {
+      "id": "delivery_snapshot",
+      "label": "Reviewed synthetic delivery snapshot",
+      "path": "prepared-data.json",
+      "cutoff": "2026-11-28",
+      "description": "Synthetic architecture fixture; no production claims."
+    }
+  ]
+}
+
