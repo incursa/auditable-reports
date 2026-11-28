@@ -14,6 +14,23 @@
       { "workstream": "Applications", "budget": 900000, "forecast": 940000, "variance": 40000 },
       { "workstream": "Data", "budget": 750000, "forecast": 800000, "variance": 50000 },
       { "workstream": "Operations", "budget": 850000, "forecast": 890000, "variance": 40000 }
+    ],
+    "monthly_forecast": [
+      { "month": "2026-08", "forecast": 2480000 },
+      { "month": "2026-09", "forecast": 2520000 },
+      { "month": "2026-10", "forecast": 2580000 },
+      { "month": "2026-11", "forecast": 2630000 }
+    ],
+    "risk_relationship": [
+      { "workstream": "Applications", "risk_exposure": 5, "variance": 40000 },
+      { "workstream": "Data", "risk_exposure": 8, "variance": 50000 },
+      { "workstream": "Operations", "risk_exposure": 4, "variance": 40000 }
+    ],
+    "variance_bins": [
+      { "bin_start": 0, "bin_end": 25000, "bin_label": "$0–25k", "workstream_count": 2 },
+      { "bin_start": 25000, "bin_end": 50000, "bin_label": "$25–50k", "workstream_count": 6 },
+      { "bin_start": 50000, "bin_end": 75000, "bin_label": "$50–75k", "workstream_count": 3 },
+      { "bin_start": 75000, "bin_end": 100000, "bin_label": "$75–100k", "workstream_count": 1 }
     ]
   },
   "measures": {

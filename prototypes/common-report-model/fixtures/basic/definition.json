@@ -33,13 +33,76 @@
       ],
       "initialSort": { "field": "workstream", "direction": "asc" },
       "requires": ["table.basic"]
+    },
+    {
+      "id": "monthly_forecast",
+      "kind": "visualization",
+      "visualizationVersion": "prepared-visualization.draft-0",
+      "visualKind": "line",
+      "title": "Monthly forecast",
+      "textAlternative": "Forecast rises from 2.48 million to 2.63 million across the four prepared month-end snapshots.",
+      "dataset": "monthly_forecast",
+      "sourceId": "delivery_snapshot",
+      "nullPolicy": "error",
+      "encoding": {
+        "x": { "field": "month", "type": "nominal", "label": "Month" },
+        "y": { "field": "forecast", "type": "quantitative", "label": "Forecast", "format": "currency", "unit": "USD" }
+      },
+      "series": [
+        { "id": "forecast", "label": "Forecast", "valueField": "forecast" }
+      ],
+      "scales": { "y": { "zero": true } },
+      "tableAlternative": { "dataset": "monthly_forecast", "fields": ["month", "forecast"] },
+      "requires": ["visual.line", "visual.table-alternative"]
+    },
+    {
+      "id": "risk_relationship",
+      "kind": "visualization",
+      "visualizationVersion": "prepared-visualization.draft-0",
+      "visualKind": "scatter",
+      "title": "Risk exposure and forecast variance",
+      "textAlternative": "Prepared workstreams with greater risk exposure also show larger forecast variance in this synthetic fixture.",
+      "dataset": "risk_relationship",
+      "sourceId": "delivery_snapshot",
+      "nullPolicy": "error",
+      "encoding": {
+        "x": { "field": "risk_exposure", "type": "quantitative", "label": "Risk exposure" },
+        "y": { "field": "variance", "type": "quantitative", "label": "Variance", "format": "currency", "unit": "USD" }
+      },
+      "series": [
+        { "id": "workstreams", "label": "Workstreams", "valueField": "variance" }
+      ],
+      "scales": { "x": { "zero": true }, "y": { "zero": true } },
+      "tableAlternative": { "dataset": "risk_relationship", "fields": ["risk_exposure", "variance"] },
+      "requires": ["visual.scatter", "visual.table-alternative"]
+    },
+    {
+      "id": "variance_distribution",
+      "kind": "visualization",
+      "visualizationVersion": "prepared-visualization.draft-0",
+      "visualKind": "histogram",
+      "title": "Variance distribution",
+      "textAlternative": "The prepared histogram has the highest count in the 25 to 50 thousand dollar variance bin.",
+      "dataset": "variance_bins",
+      "sourceId": "delivery_snapshot",
+      "nullPolicy": "error",
+      "encoding": {
+        "x": { "field": "bin_label", "type": "nominal", "label": "Prepared variance bin" },
+        "y": { "field": "workstream_count", "type": "quantitative", "label": "Workstreams", "format": "number" }
+      },
+      "series": [
+        { "id": "workstream_count", "label": "Workstreams", "valueField": "workstream_count" }
+      ],
+      "scales": { "y": { "zero": true } },
+      "tableAlternative": { "dataset": "variance_bins", "fields": ["bin_label", "workstream_count"] },
+      "requires": ["visual.histogram", "visual.table-alternative"]
     }
   ],
   "profiles": {
     "responsive": {
       "target": "responsive-html",
       "unsupported": "error",
-      "capabilities": ["content.narrative", "content.metrics", "table.basic"],
+      "capabilities": ["content.narrative", "content.metrics", "table.basic", "visual.line", "visual.scatter", "visual.histogram", "visual.table-alternative"],
       "viewport": { "minimumWidthPx": 390 },
       "tables": { "wideBehavior": "horizontal-scroll", "stickyHeader": true },
       "artifactReportConfig": { "orientation": "portrait", "pageSize": "Letter" }
@@ -47,7 +110,7 @@
     "paginated": {
       "target": "paginated",
       "unsupported": "error",
-      "capabilities": ["content.narrative", "content.metrics", "table.basic", "pagination.running-content"],
+      "capabilities": ["content.narrative", "content.metrics", "table.basic", "visual.line", "visual.scatter", "visual.histogram", "visual.table-alternative", "pagination.running-content"],
       "page": { "size": "Letter", "orientation": "landscape" },
       "tables": { "repeatHeader": true, "keepGroup": "if-possible" },
       "artifactReportConfig": { "orientation": "landscape", "pageSize": "Letter" }
@@ -55,13 +118,13 @@
     "spreadsheet": {
       "target": "spreadsheet",
       "unsupported": "error",
-      "capabilities": ["content.narrative", "content.metrics", "table.basic"],
+      "capabilities": ["content.narrative", "content.metrics", "table.basic", "visual.line", "visual.scatter", "visual.histogram", "visual.table-alternative"],
       "sheets": { "summary": "Summary", "sources": "Sources" }
     },
     "embedded": {
       "target": "embedded-app",
       "unsupported": "host-action",
-      "capabilities": ["content.narrative", "content.metrics", "table.basic"],
+      "capabilities": ["content.narrative", "content.metrics", "table.basic", "visual.line", "visual.scatter", "visual.histogram", "visual.table-alternative"],
       "host": { "sourceAction": "open-source-record" }
     }
   }

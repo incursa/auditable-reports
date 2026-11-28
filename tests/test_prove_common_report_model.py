@@ -59,15 +59,30 @@ class CommonReportModelProofTests(unittest.TestCase):
         with self.assertRaisesRegex(MODULE.ModelError, "unknown source missing_source"):
             MODULE.compile_artifact(definition, self.prepared, "responsive")
 
-    def test_visualization_is_explicitly_deferred_to_c03(self) -> None:
+    def test_visualization_rejects_renderer_side_transforms(self) -> None:
         definition = deepcopy(self.definition)
-        definition["content"].append({
-            "id": "trend",
-            "kind": "visualization",
-            "sourceId": "delivery_snapshot",
-            "requires": [],
-        })
-        with self.assertRaisesRegex(MODULE.ModelError, "reserved for RPT-C03"):
+        definition["content"][3]["transform"] = [{"aggregate": "sum"}]
+        with self.assertRaisesRegex(MODULE.ModelError, "renderer-side transforms: transform"):
+            MODULE.compile_artifact(definition, self.prepared, "responsive")
+
+    def test_histogram_uses_prepared_bins_and_lowers_to_existing_bar(self) -> None:
+        artifact = MODULE.compile_artifact(self.definition, self.prepared, "responsive")
+        histogram = next(chart for chart in artifact["manifest"]["charts"] if chart["id"] == "variance_distribution")
+        self.assertEqual("bar", histogram["type"])
+        self.assertEqual("distribution", histogram["intent"])
+        self.assertEqual("variance_bins", histogram["dataset"])
+        self.assertEqual(6, artifact["snapshot"]["datasets"]["variance_bins"][1]["workstream_count"])
+
+    def test_scatter_requires_numeric_prepared_x_values(self) -> None:
+        prepared = deepcopy(self.prepared)
+        prepared["datasets"]["risk_relationship"][0]["risk_exposure"] = "high"
+        with self.assertRaisesRegex(MODULE.ModelError, "scatter x field must be numeric"):
+            MODULE.compile_artifact(self.definition, prepared, "responsive")
+
+    def test_visualization_requires_same_dataset_table_alternative(self) -> None:
+        definition = deepcopy(self.definition)
+        definition["content"][3]["tableAlternative"]["dataset"] = "workstreams"
+        with self.assertRaisesRegex(MODULE.ModelError, "tableAlternative must use the same prepared dataset"):
             MODULE.compile_artifact(definition, self.prepared, "responsive")
 
 

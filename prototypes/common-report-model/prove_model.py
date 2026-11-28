@@ -16,6 +16,8 @@ DATA_VERSION = "report-prepared-data.draft-0"
 ID_PATTERN = re.compile(r"^[a-z][a-z0-9_-]{0,63}$")
 FORMATS = {"number", "currency", "percent", "text", "date"}
 TARGETS = {"responsive-html", "paginated", "spreadsheet", "embedded-app"}
+VISUALIZATION_VERSION = "prepared-visualization.draft-0"
+VISUAL_KINDS = {"bar", "line", "scatter", "histogram"}
 REPORT_CONFIG_DEFAULTS = {
     "documentType": "report",
     "orientation": "landscape",
@@ -137,6 +139,7 @@ def compile_artifact(
     source_ids = {source["id"] for source in sources}
     measures = prepared.get("measures", {})
     manifest_cards: list[dict[str, Any]] = []
+    manifest_charts: list[dict[str, Any]] = []
     manifest_tables: list[dict[str, Any]] = []
     manifest_blocks: list[dict[str, Any]] = [
         {"id": "title", "type": "markdown", "body": f"# {title}"}
@@ -231,7 +234,83 @@ def compile_artifact(
             manifest_blocks.append({"id": block_id, "type": "table", "tableId": block_id})
             used_items.add(block_id)
         elif kind == "visualization":
-            raise ModelError(f"block {block_id} visualization lowering is reserved for RPT-C03")
+            require(block.get("visualizationVersion") == VISUALIZATION_VERSION,
+                    f"visualization {block_id} version must be {VISUALIZATION_VERSION}")
+            forbidden = sorted(set(block) & {"transform", "transforms", "aggregate", "bin", "calculate", "window", "lookup"})
+            require(not forbidden, f"visualization {block_id} contains renderer-side transforms: {', '.join(forbidden)}")
+            visual_kind = block.get("visualKind")
+            require(visual_kind in VISUAL_KINDS, f"visualization {block_id} kind must be one of: {', '.join(sorted(VISUAL_KINDS))}")
+            dataset_id = require_id(block.get("dataset"), f"visualization {block_id} dataset")
+            require(dataset_id in datasets, f"visualization {block_id} references unknown dataset {dataset_id}")
+            rows = datasets[dataset_id]
+            require(2 <= len(rows) <= (50 if visual_kind == "scatter" else 24),
+                    f"visualization {block_id} has an unsupported prepared row count")
+            require(block.get("nullPolicy") == "error", f"visualization {block_id} nullPolicy must be error in the bounded proof")
+            require_text(block.get("textAlternative"), f"visualization {block_id} textAlternative")
+            encoding = require_object(block.get("encoding"), f"visualization {block_id} encoding")
+            require(set(encoding) == {"x", "y"}, f"visualization {block_id} supports exactly x and y encodings")
+            x = require_object(encoding["x"], f"visualization {block_id} x encoding")
+            y = require_object(encoding["y"], f"visualization {block_id} y encoding")
+            x_field = require_text(x.get("field"), f"visualization {block_id} x field")
+            y_field = require_text(y.get("field"), f"visualization {block_id} y field")
+            require(all(x_field in row and y_field in row for row in rows),
+                    f"visualization {block_id} encoding fields must be present in every prepared row")
+            require(all(row[x_field] is not None and row[y_field] is not None for row in rows),
+                    f"visualization {block_id} rejects null encoded values")
+            require(all(isinstance(row[y_field], (int, float)) and not isinstance(row[y_field], bool) for row in rows),
+                    f"visualization {block_id} y field must be numeric")
+            if visual_kind == "scatter":
+                require(all(isinstance(row[x_field], (int, float)) and not isinstance(row[x_field], bool) for row in rows),
+                        f"visualization {block_id} scatter x field must be numeric")
+            x_type = x.get("type")
+            expected_x_type = "quantitative" if visual_kind == "scatter" else "nominal"
+            require(x_type == expected_x_type,
+                    f"visualization {block_id} x type must be {expected_x_type} for {visual_kind}")
+            require(y.get("type") == "quantitative", f"visualization {block_id} y type must be quantitative")
+            y_format = y.get("format", "number")
+            require(y_format in FORMATS - {"text", "date"}, f"visualization {block_id} y format is unsupported")
+            series = require_array(block.get("series"), f"visualization {block_id} series")
+            require(len(series) == 1, f"visualization {block_id} supports exactly one prepared series")
+            series_item = require_object(series[0], f"visualization {block_id} series item")
+            require_id(series_item.get("id"), f"visualization {block_id} series id")
+            require(series_item.get("valueField") == y_field,
+                    f"visualization {block_id} series valueField must match encoding.y.field")
+            require_text(series_item.get("label"), f"visualization {block_id} series label")
+            scales = require_object(block.get("scales", {}), f"visualization {block_id} scales")
+            unknown_scales = sorted(set(scales) - {"x", "y"})
+            require(not unknown_scales, f"visualization {block_id} has unsupported scales: {', '.join(unknown_scales)}")
+            for channel, scale in scales.items():
+                scale = require_object(scale, f"visualization {block_id} {channel} scale")
+                require(set(scale) <= {"zero"}, f"visualization {block_id} {channel} scale has unsupported properties")
+                if "zero" in scale:
+                    require(scale["zero"] is True, f"visualization {block_id} only supports zero-based scales")
+            alternative = require_object(block.get("tableAlternative"), f"visualization {block_id} tableAlternative")
+            require(alternative.get("dataset") == dataset_id,
+                    f"visualization {block_id} tableAlternative must use the same prepared dataset")
+            alternative_fields = require_array(alternative.get("fields"), f"visualization {block_id} tableAlternative fields")
+            require(alternative_fields == [x_field, y_field],
+                    f"visualization {block_id} tableAlternative must expose x and y fields in order")
+            chart_type = {"bar": "bar", "line": "line", "scatter": "scatter", "histogram": "bar"}[visual_kind]
+            chart: dict[str, Any] = {
+                "id": block_id,
+                "title": require_text(block.get("title"), f"visualization {block_id} title"),
+                "subtitle": require_text(block.get("textAlternative"), f"visualization {block_id} textAlternative"),
+                "showDescription": True,
+                "type": chart_type,
+                "dataset": dataset_id,
+                "sourceId": source_id,
+                "intent": "distribution" if visual_kind == "histogram" else "relationship" if visual_kind == "scatter" else "trend" if visual_kind == "line" else "comparison",
+                "encodings": {
+                    "x": {"field": x_field, "type": x_type, "label": require_text(x.get("label"), f"visualization {block_id} x label")},
+                    "y": {"field": y_field, "type": "quantitative", "format": y_format, "label": require_text(y.get("label"), f"visualization {block_id} y label")},
+                },
+                "valueFormat": y_format,
+                "layout": "full",
+                "maxRows": 50 if visual_kind == "scatter" else 24,
+            }
+            manifest_charts.append(chart)
+            manifest_blocks.append({"id": block_id, "type": "chart", "chartId": block_id})
+            used_items.add(block_id)
         else:
             raise ModelError(f"block {block_id} has unsupported kind: {kind}")
 
@@ -257,7 +336,7 @@ def compile_artifact(
             "description": description,
             "generatedAt": prepared["generatedAt"],
             "cards": manifest_cards,
-            "charts": [],
+            "charts": manifest_charts,
             "tables": manifest_tables,
             "sources": compact_sources,
             "blocks": manifest_blocks,
