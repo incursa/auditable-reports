@@ -37,7 +37,8 @@
   ],
   "adoption": {
     "auditableReportsDirectPackageReferences": [],
-    "preparedDataProducerRecommendation": "Incursa.Tabular 2.2.0 may be used by upstream net10.0 producers for exact prepared rows; emit canonical artifact JSON before the Auditable Reports boundary.",
-    "deferred": "Transforms is runtime-incoherent and tracked by incursa/tabular-dotnet#43; all other evaluated extension families are unpublished. No source reference or duplicate local abstraction is accepted."
+    "historicalCoordinateDisposition": "The recorded 2.2.0 reference case is historical evidence only. The coordinate served differing package contents and its extension graph is runtime-incoherent; no new producer or downstream release may adopt it.",
+    "preparedDataProducerRecommendation": "Wait for the new immutable, signed, installed-package-qualified Tabular release from incursa/tabular-dotnet#42, then qualify an exact package pin before adoption. Emit canonical artifact JSON before the Auditable Reports boundary.",
+    "deferred": "Transforms runtime incoherence and the replaced 2.2.0 bytes are tracked by incursa/tabular-dotnet#43. The coordinated successor release is not yet published, so this candidate records no successor version or package hash. No source reference, local proving package, or duplicate abstraction is accepted."
   }
 }

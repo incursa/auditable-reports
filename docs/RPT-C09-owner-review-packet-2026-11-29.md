@@ -107,6 +107,11 @@ workbook structure remain target-specific.
   packages at qualification time. They remain upstream gaps, not source-linked
   Auditable Reports dependencies. The release defect is assigned to the owning
   repository as [tabular-dotnet issue #43](https://github.com/incursa/tabular-dotnet/issues/43).
+- The `2.2.0` core reference case below is retained as historical defect
+  evidence, not an adoption recommendation. That coordinate served differing
+  package contents and must not be used for a new producer or downstream
+  release. Adoption waits for the immutable, signed, installed-package-qualified
+  successor from Tabular PR #42 and a fresh exact-pin qualification.
 - No packages were published and no release or deployment was performed.
 
 ## Verification ledger
@@ -121,7 +126,7 @@ workbook structure remain target-specific.
 | Tooling dependency audit | `npm audit` reports zero known vulnerabilities after pinning AJV 8.20.0 and Puppeteer Core 25.19.0; the declared Node floor is aligned to the latter at 22.12.0. |
 | Integrated candidate CI run `46239273949` | Success on qualification baseline `f30d2eb041b8da1ee1f9dbc08950ed565f63c0b6`: 5 Node schema cases and 78 Python tests on both Windows and Ubuntu; PowerShell parsing, artifact/HTML validation, and Linux renderer syntax checks passed. |
 | SpecAttest core validation | `val_e1a6f9f78e404628aec3925350942c2f`, 169 draft requirements, zero findings, exact Standard `0.1.0-rc.1` pin. |
-| Published Tabular package-only reference | Pass: exact decimal `110`, one row, `Incursa.Tabular 2.2.0`; closure pins `Incursa.Types.Primitives 2026.11.28.926`. |
+| Historical published Tabular package-only reference | Pass for the retained defect reproduction only: exact decimal `110`, one row, `Incursa.Tabular 2.2.0`; closure pins `Incursa.Types.Primitives 2026.11.28.926`. Do not newly adopt this coordinate. |
 | Published Transforms package-only reference | Fail as expected for release qualification: `FileNotFoundException` for `Incursa.Tabular, Version=2.2.0.0`; exact package hashes are in the adoption record. |
 
 The adversarial closeout pass found that proof blocks could omit `sourceId` and
