@@ -48,11 +48,13 @@ recorded below after GitHub qualification.
 
 SpecAttest project `incursa-auditable-reports`, specification `SPEC-001`, has
 169 requirements and remains draft. Core validation
-`val_f5234ba1aac74769aa1d32da2d8beaac` reported zero findings. Material revisions
-include `AUTH8 r2`, `COMP7 r2`, `COMP8 r2`, `COMP29 r4`, `MODEL4 r2`, `MODEL5 r2`,
-`EVID3 r2`, `PAGE17 r3`, `RESP13 r2`, and `SAFE3 r2`; RPT-C07 verification
-requirements are revision 3 where evidence was expanded. Validation and tests
-are evidence, not normative approval. No requirement was promoted or published.
+`val_cb550f4e01514a2192b95cb9e47662b5` reported zero findings against the exact
+Standard `0.1.0-rc.1` tuple. Closeout evidence revisions include `AUTH7 r2`,
+`AUTH8 r2`, `COMP7 r3`, `COMP8 r2`, `COMP29 r4`, `DATA15 r2`, `MODEL4 r3`,
+`MODEL5 r2`, `EVID3 r2`, `PAGE17 r3`, `RESP13 r2`, and `SAFE3 r2`; RPT-C07
+verification requirements are revision 3 where evidence was expanded.
+Validation and tests are evidence, not normative approval. No requirement was
+promoted or published.
 
 ## Supported and proved scope
 
@@ -97,7 +99,7 @@ workbook structure remain target-specific.
 | Business Metrics independent artifact validation | Pass against Auditable Reports v1 schema; exact artifact digest recorded above. |
 | Tooling dependency audit | `npm audit` reports zero known vulnerabilities after pinning AJV 8.20.0 and Puppeteer Core 25.19.0; the declared Node floor is aligned to the latter at 22.12.0. |
 | Integrated candidate CI run `46239273949` | Success on qualification baseline `f30d2eb041b8da1ee1f9dbc08950ed565f63c0b6`: 5 Node schema cases and 78 Python tests on both Windows and Ubuntu; PowerShell parsing, artifact/HTML validation, and Linux renderer syntax checks passed. |
-| SpecAttest core validation | `val_f5234ba1aac74769aa1d32da2d8beaac`, zero findings. |
+| SpecAttest core validation | `val_cb550f4e01514a2192b95cb9e47662b5`, 169 draft requirements, zero findings, exact Standard `0.1.0-rc.1` pin. |
 
 The adversarial closeout pass found that proof blocks could omit `sourceId` and
 emit schema-invalid cards, charts, or tables. The integrated candidate now
