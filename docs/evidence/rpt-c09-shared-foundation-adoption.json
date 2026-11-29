@@ -38,6 +38,6 @@
   "adoption": {
     "auditableReportsDirectPackageReferences": [],
     "preparedDataProducerRecommendation": "Incursa.Tabular 2.2.0 may be used by upstream net10.0 producers for exact prepared rows; emit canonical artifact JSON before the Auditable Reports boundary.",
-    "deferred": "Transforms is runtime-incoherent; all other evaluated extension families are unpublished. No source reference or duplicate local abstraction is accepted."
+    "deferred": "Transforms is runtime-incoherent and tracked by incursa/tabular-dotnet#43; all other evaluated extension families are unpublished. No source reference or duplicate local abstraction is accepted."
   }
 }

@@ -103,7 +103,8 @@ workbook structure remain target-specific.
   TimeSeries, DuckDB, Reconciliation, DataPackages, DataIntegration, and
   Business Metrics were present in merged source but were not published
   packages at qualification time. They remain upstream gaps, not source-linked
-  Auditable Reports dependencies.
+  Auditable Reports dependencies. The release defect is assigned to the owning
+  repository as [tabular-dotnet issue #43](https://github.com/incursa/tabular-dotnet/issues/43).
 - No packages were published and no release or deployment was performed.
 
 ## Verification ledger
