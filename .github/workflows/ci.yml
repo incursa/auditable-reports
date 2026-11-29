@@ -25,7 +25,50 @@ jobs:
       - run: npm ci
       - run: npm run test:artifact-schema
       - run: python -m unittest discover -s tests -v
+      - name: Parse repository PowerShell validation
+        shell: pwsh
+        run: |
+          $tokens = $null
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile(
+            (Resolve-Path scripts/Test-Repository.ps1),
+            [ref]$tokens,
+            [ref]$errors
+          ) | Out-Null
+          if ($errors.Count -gt 0) { throw ($errors | Out-String) }
       - run: >-
           python skill/create-auditable-reports/scripts/check_report.py
           --artifact skill/create-auditable-reports/assets/examples/project-health/artifact.json
           --html skill/create-auditable-reports/assets/examples/project-health/report.html
+
+  linux-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: npm ci
+      - run: npm run test:artifact-schema
+      - run: python -m unittest discover -s tests -v
+      - name: Parse repository PowerShell validation
+        shell: pwsh
+        run: |
+          $tokens = $null
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile(
+            (Resolve-Path scripts/Test-Repository.ps1),
+            [ref]$tokens,
+            [ref]$errors
+          ) | Out-Null
+          if ($errors.Count -gt 0) { throw ($errors | Out-String) }
+      - run: >-
+          python skill/create-auditable-reports/scripts/check_report.py
+          --artifact skill/create-auditable-reports/assets/examples/project-health/artifact.json
+          --html skill/create-auditable-reports/assets/examples/project-health/report.html
+      - run: node --check skill/create-auditable-reports/scripts/render_paged_output.mjs
+      - run: node --check skill/create-auditable-reports/scripts/render_chartjs_output.mjs

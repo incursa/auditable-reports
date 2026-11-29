@@ -40,11 +40,13 @@ The archive was imported without changing its package files. Repository-level do
 ## Gaps to address deliberately
 
 - The renderer is discovered through the installed Data Analytics plugin cache rather than a versioned package dependency.
-- The documented artifact shape does not yet have a formal JSON Schema or compatibility policy.
+- The artifact now has a versioned v1 JSON Schema and compatibility policy;
+  executable reference and rendered-output checks remain complementary.
 - Validation checks top-level structure and core references but not every block reference, source path, manifest/top-level source mismatch, or narrative citation rule.
 - Browser verification initially reported `structural_only`; explicitly pointing it at installed Chrome timed out during static-chart generation.
 - The enhanced mobile reader overflows a 390 px viewport.
-- The repo has no selected public license.
+- The repository is licensed under Apache-2.0; third-party components retain
+  the licenses recorded in `THIRD_PARTY_NOTICES.md`.
 - No Markdown-like compiler exists yet, by design.
 
 ## Post-intake pagination baseline

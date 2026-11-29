@@ -92,7 +92,10 @@ if (-not $toolRoot) {
             + str(tool_root).replace("'", "''")
             + """'
 }
-$builder = Join-Path $toolRoot 'skill\\create-auditable-reports\\scripts\\build_report_bundle.py'
+$builder = $toolRoot
+foreach ($segment in @('skill', 'create-auditable-reports', 'scripts', 'build_report_bundle.py')) {
+    $builder = Join-Path -Path $builder -ChildPath $segment
+}
 if (-not (Test-Path -LiteralPath $builder -PathType Leaf)) {
     throw "Set AUDITABLE_REPORTS_ROOT to the auditable-reports repository."
 }

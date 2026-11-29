@@ -3,10 +3,23 @@ param()
 
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $PSScriptRoot
-$skillRoot = Join-Path $repoRoot 'skill\create-auditable-reports'
-$exampleRoot = Join-Path $skillRoot 'assets\examples\project-health'
-$dslRoot = Join-Path $skillRoot 'assets\examples\report-markdown'
-$testLibraryRoot = Join-Path $skillRoot 'assets\examples\test-library'
+
+function Join-PathSegments {
+    param(
+        [Parameter(Mandatory = $true)][string]$Path,
+        [Parameter(Mandatory = $true)][string[]]$Segments
+    )
+
+    foreach ($segment in $Segments) {
+        $Path = Join-Path -Path $Path -ChildPath $segment
+    }
+    return $Path
+}
+
+$skillRoot = Join-PathSegments $repoRoot @('skill', 'create-auditable-reports')
+$exampleRoot = Join-PathSegments $skillRoot @('assets', 'examples', 'project-health')
+$dslRoot = Join-PathSegments $skillRoot @('assets', 'examples', 'report-markdown')
+$testLibraryRoot = Join-PathSegments $skillRoot @('assets', 'examples', 'test-library')
 
 $pythonCommand = Get-Command py -ErrorAction SilentlyContinue
 if (-not $pythonCommand) {
@@ -54,7 +67,7 @@ function Get-DeterminismHash {
 
 Write-Host 'Compiling Python utilities...'
 $previousPycachePrefix = $env:PYTHONPYCACHEPREFIX
-$env:PYTHONPYCACHEPREFIX = Join-Path $repoRoot '.work\pycache'
+$env:PYTHONPYCACHEPREFIX = Join-PathSegments $repoRoot @('.work', 'pycache')
 try {
     Get-ChildItem -LiteralPath (Join-Path $skillRoot 'scripts') -Filter '*.py' | ForEach-Object {
         & $python -m py_compile $_.FullName
@@ -72,7 +85,7 @@ Write-Host 'Testing the Report Markdown compiler...'
 if ($LASTEXITCODE -ne 0) {
     throw 'Report Markdown compiler tests failed.'
 }
-& $python (Join-Path $skillRoot 'scripts\compile_report.py') `
+& $python (Join-PathSegments $skillRoot @('scripts', 'compile_report.py')) `
     --input (Join-Path $dslRoot 'report.report.md') `
     --output (Join-Path $dslRoot 'artifact.json') `
     --check
@@ -85,23 +98,23 @@ Get-ChildItem -LiteralPath $testLibraryRoot -Directory | Sort-Object Name | ForE
     if (-not (Test-Path -LiteralPath $source) -or -not (Test-Path -LiteralPath $artifact)) {
         throw "Test-library fixture is incomplete: $($_.FullName)"
     }
-    & $python (Join-Path $skillRoot 'scripts\compile_report.py') --input $source --output $artifact --check
+    & $python (Join-PathSegments $skillRoot @('scripts', 'compile_report.py')) --input $source --output $artifact --check
     if ($LASTEXITCODE -ne 0) {
         throw "Test-library artifact is stale: $($_.Name)"
     }
 }
 
-node --check (Join-Path $skillRoot 'scripts\render_paged_output.mjs')
+node --check (Join-PathSegments $skillRoot @('scripts', 'render_paged_output.mjs'))
 if ($LASTEXITCODE -ne 0) {
     throw 'Paged.js renderer syntax check failed.'
 }
-node --check (Join-Path $skillRoot 'scripts\render_chartjs_output.mjs')
+node --check (Join-PathSegments $skillRoot @('scripts', 'render_chartjs_output.mjs'))
 if ($LASTEXITCODE -ne 0) {
     throw 'Chart.js renderer syntax check failed.'
 }
 
 Write-Host 'Checking the shipped report fixture...'
-& $python (Join-Path $skillRoot 'scripts\check_report.py') `
+& $python (Join-PathSegments $skillRoot @('scripts', 'check_report.py')) `
     --artifact (Join-Path $exampleRoot 'artifact.json') `
     --html (Join-Path $exampleRoot 'report.html') `
     --print-html (Join-Path $exampleRoot 'report_print.html') `
@@ -112,40 +125,40 @@ if ($LASTEXITCODE -ne 0) {
     throw 'Report fixture validation failed.'
 }
 
-$pagedJs = Join-Path $repoRoot 'node_modules\pagedjs'
-$puppeteerCore = Join-Path $repoRoot 'node_modules\puppeteer-core'
-$chartJs = Join-Path $repoRoot 'node_modules\chart.js'
+$pagedJs = Join-PathSegments $repoRoot @('node_modules', 'pagedjs')
+$puppeteerCore = Join-PathSegments $repoRoot @('node_modules', 'puppeteer-core')
+$chartJs = Join-PathSegments $repoRoot @('node_modules', 'chart.js')
 if (-not (Test-Path -LiteralPath $pagedJs) -or -not (Test-Path -LiteralPath $puppeteerCore) -or -not (Test-Path -LiteralPath $chartJs)) {
-    throw 'Chart.js/Paged.js dependencies are missing. Run npm install at the repository root.'
+    throw 'Chart.js/Paged.js dependencies are missing. Run npm ci at the repository root.'
 }
 
 Write-Host 'Regenerating Chart.js, paginated HTML, and PDF smoke outputs...'
-$smokeRoot = Join-Path $repoRoot '.work\paged-smoke'
+$smokeRoot = Join-PathSegments $repoRoot @('.work', 'paged-smoke')
 $smokeCharted = Join-Path $smokeRoot 'report_charted.html'
 $smokeHtml = Join-Path $smokeRoot 'report_paged.html'
 $smokePdf = Join-Path $smokeRoot 'report.pdf'
-& $python (Join-Path $skillRoot 'scripts\render_chartjs_output.py') `
+& $python (Join-PathSegments $skillRoot @('scripts', 'render_chartjs_output.py')) `
     --artifact (Join-Path $exampleRoot 'artifact.json') `
     --input (Join-Path $exampleRoot 'report_print.html') `
     --output $smokeCharted
 if ($LASTEXITCODE -ne 0) {
     throw 'Chart.js HTML smoke render failed.'
 }
-& $python (Join-Path $skillRoot 'scripts\render_paged_output.py') `
+& $python (Join-PathSegments $skillRoot @('scripts', 'render_paged_output.py')) `
     --artifact (Join-Path $exampleRoot 'artifact.json') `
     --input $smokeCharted `
     --output $smokeHtml
 if ($LASTEXITCODE -ne 0) {
     throw 'Paged.js HTML smoke render failed.'
 }
-& $python (Join-Path $skillRoot 'scripts\render_paged_output.py') `
+& $python (Join-PathSegments $skillRoot @('scripts', 'render_paged_output.py')) `
     --artifact (Join-Path $exampleRoot 'artifact.json') `
     --input $smokeCharted `
     --output $smokePdf
 if ($LASTEXITCODE -ne 0) {
     throw 'Paged.js PDF smoke render failed.'
 }
-& $python (Join-Path $skillRoot 'scripts\check_report.py') `
+& $python (Join-PathSegments $skillRoot @('scripts', 'check_report.py')) `
     --artifact (Join-Path $exampleRoot 'artifact.json') `
     --html (Join-Path $exampleRoot 'report.html') `
     --print-html (Join-Path $exampleRoot 'report_print.html') `
@@ -167,14 +180,14 @@ if ($fixturePagedHash -ne $smokePagedHash) {
 }
 
 Write-Host 'Building the Report Markdown end-to-end fixture...'
-$dslSmokeRoot = Join-Path $repoRoot '.work\dsl-smoke'
-& $python (Join-Path $skillRoot 'scripts\build_report_bundle.py') `
+$dslSmokeRoot = Join-PathSegments $repoRoot @('.work', 'dsl-smoke')
+& $python (Join-PathSegments $skillRoot @('scripts', 'build_report_bundle.py')) `
     --input (Join-Path $dslRoot 'report.report.md') `
     --output-dir $dslSmokeRoot
 if ($LASTEXITCODE -ne 0) {
     throw 'Report Markdown bundle build failed.'
 }
-& $python (Join-Path $skillRoot 'scripts\check_report.py') `
+& $python (Join-PathSegments $skillRoot @('scripts', 'check_report.py')) `
     --artifact (Join-Path $dslSmokeRoot 'artifact.json') `
     --html (Join-Path $dslSmokeRoot 'report.html') `
     --print-html (Join-Path $dslSmokeRoot 'report_print.html') `
@@ -196,14 +209,14 @@ if ($dslHtml -notmatch '<pre><code>SELECT' -or $dslHtml -notmatch 'data:image/sv
 
 Write-Host 'Building the chartless decision-brief fixture...'
 $decisionSourceRoot = Join-Path $testLibraryRoot 'decision-brief'
-$decisionSmokeRoot = Join-Path $repoRoot '.work\decision-brief-smoke'
-& $python (Join-Path $skillRoot 'scripts\build_report_bundle.py') `
+$decisionSmokeRoot = Join-PathSegments $repoRoot @('.work', 'decision-brief-smoke')
+& $python (Join-PathSegments $skillRoot @('scripts', 'build_report_bundle.py')) `
     --input (Join-Path $decisionSourceRoot 'report.report.md') `
     --output-dir $decisionSmokeRoot
 if ($LASTEXITCODE -ne 0) {
     throw 'Decision-brief bundle build failed.'
 }
-& $python (Join-Path $skillRoot 'scripts\check_report.py') `
+& $python (Join-PathSegments $skillRoot @('scripts', 'check_report.py')) `
     --artifact (Join-Path $decisionSmokeRoot 'artifact.json') `
     --html (Join-Path $decisionSmokeRoot 'stakeholder-report.html') `
     --print-html (Join-Path $decisionSmokeRoot 'stakeholder-report_print.html') `
@@ -225,7 +238,7 @@ $userProfile = $env:USERPROFILE
 if (-not $userProfile) {
     $userProfile = $HOME
 }
-$skillValidator = Join-Path $userProfile '.codex' 'skills' '.system' 'skill-creator' 'scripts' 'quick_validate.py'
+$skillValidator = Join-PathSegments $userProfile @('.codex', 'skills', '.system', 'skill-creator', 'scripts', 'quick_validate.py')
 if (Test-Path -LiteralPath $skillValidator) {
     $yamlCheck = & $python -c 'import yaml' 2>&1
     if ($LASTEXITCODE -eq 0) {

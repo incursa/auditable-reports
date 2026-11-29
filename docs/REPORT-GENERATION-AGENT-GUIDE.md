@@ -590,7 +590,7 @@ py skill\create-auditable-reports\scripts\new_report.py `
 Install pinned browser dependencies once:
 
 ```powershell
-npm install
+npm ci
 ```
 
 Build the complete default bundle:
@@ -702,6 +702,29 @@ If the renderer reports `structural_only`, disclose it. The Chart.js and
 Paged.js wrappers may still use installed Chrome or Edge even when the shared
 renderer cannot find its preferred Chromium headless-shell executable.
 
+### Linux renderer prerequisites
+
+A Linux worker needs Node 22, Python 3.13, PowerShell 7 (`pwsh`), and local
+Chrome or Chromium. Install the locked dependencies with `npm ci`. The
+Chart.js and Paged.js wrappers search `chromium`, `chromium-browser`, and
+`google-chrome` on `PATH`. Their exact browser controls are:
+
+- pass `--browser /absolute/path/to/chromium`; or
+- set `PUPPETEER_EXECUTABLE_PATH` or `CHROMIUM_EXECUTABLE_PATH`.
+
+The wrapper receipt prints the selected browser. Paged.js and Chart.js block
+remote requests by default; Paged.js `--allow-remote` is an explicit exception
+that requires review.
+
+`render_report.py` uses the separately installed Data Analytics renderer. Set
+`DATA_ANALYTICS_PLUGIN_ROOT` to the plugin installation root or pass
+`--plugin-root`; the root must contain
+`skills/build-report/scripts/deliver_portable_artifact.mjs`. Do not save a
+machine-local path in report sources. A `structural_only` result verifies the
+semantic fallback structure only. It is not evidence that interactive charts
+or responsive layout rendered in a browser, so disclose it and obtain a
+browser-verified receipt before claiming visual qualification.
+
 Run the repository suite after changing the compiler, renderer adapters,
 contract, skill, or examples:
 
@@ -777,13 +800,14 @@ documents directly.
 Likely fix: make file/document/reproducible-transformation provenance a
 first-class widget source without requiring an SQL-shaped bridge.
 
-### 4. No formal JSON Schema or compatibility policy
+### 4. Schema validation and semantic validation are complementary
 
-The artifact is validated by executable code, but there is no versioned public
-JSON Schema defining compatibility and migrations.
+The versioned v1 JSON Schema now defines the current artifact shape and
+compatibility boundary. It does not replace cross-reference, provenance,
+resource-limit, or rendered-output checks.
 
-Likely fix: publish a schema, add schema fixtures, define versioning rules, and
-test backward-compatible artifact migrations.
+Current response: run both the pinned schema suite and `check_report.py`;
+unsupported versions require a separately reviewed schema and migration plan.
 
 ### 5. Renderer dependency is discovered from the installed plugin cache
 
@@ -873,10 +897,11 @@ Current response: use focused analysis, extraction, SQL, notebook, or
 data-quality workflows first. Save their reviewed outputs and transformations
 beside the report.
 
-### 14. No public license has been selected
+### 14. Repository and third-party licenses are distinct
 
-The package should not be treated as publicly redistributable until licensing
-is decided.
+The repository is licensed under Apache-2.0. Runtime and build dependencies
+retain their own licenses as recorded in `THIRD_PARTY_NOTICES.md`; do not imply
+that the repository license replaces those notices.
 
 ## Extension decision rule
 
