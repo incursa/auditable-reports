@@ -1,0 +1,44 @@
+{
+  "recordedAt": "2026-11-29",
+  "tabularSource": {
+    "repository": "incursa/tabular-dotnet",
+    "pullRequest": 42,
+    "pullRequestHead": "a9cc535e9d2dc4106ae760e7ab29d28830d0bd69",
+    "pullRequestMergeCommit": "23ee9b3ba71b5096b17e0f08294cd904e6deb5d5",
+    "publishedSourceCommit": "f0fac02a60a313146f4c2d417af9ca7441892d16",
+    "releaseTag": "v2.3.0",
+    "releaseTagObject": "c4e73f34645bdac24c3370ffcc601d34dd2cd2f2",
+    "candidateWorkflowRun": 46307720809,
+    "promotionWorkflowRun": 46310256880,
+    "promotionResult": "success: 22 packages published to the configured private Incursa feed and verified"
+  },
+  "publishedQualification": {
+    "targetFramework": "net10.0",
+    "source": "configured Incursa private NuGet source",
+    "cacheState": "new empty NUGET_PACKAGES directory; restore used --locked-mode and --no-http-cache",
+    "fixture": "docs/evidence/rpt-c09-tabular-2.3.0-consumer/Qualification.csproj",
+    "lockFile": "docs/evidence/rpt-c09-tabular-2.3.0-consumer/packages.lock.json",
+    "lockFileSha256": "1e4551d847366d58138a371fa5aaf8b829071e197f24b45765ff6088f8041541",
+    "packages": [
+      { "id": "Incursa.Tabular", "version": "2.3.0", "sha256": "be3914e361e5d66e5643923eb00e9074ba76b897616724140fadc8590baa1b16", "assemblyVersion": "2.3.0.0", "runtimeResult": "pass" },
+      { "id": "Incursa.Tabular.Transforms", "version": "2.3.0", "sha256": "804b6efdbf0fec50d1d898040ea0f4d02b7144d549ed470c753d14323f07bf16", "assemblyVersion": "2.3.0.0", "runtimeResult": "pass" },
+      { "id": "Incursa.Tabular.Pipelines", "version": "2.3.0", "sha256": "cae5e14db45a50d0ce838b823d51bbdb96d0379c734ff9653fed1ee5836e485d", "relationship": "transitive dependency of Transforms" },
+      { "id": "Incursa.Types.Primitives", "version": "2.1.0", "sha256": "278a36e093bdc35f9267d9cf6e441210fcb57ccda5b6bfde904e58882da27822", "relationship": "exact transitive dependency of Tabular" }
+    ],
+    "dependencyClosure": [
+      "Incursa.Tabular/[2.3.0]",
+      "Incursa.Tabular.Transforms/[2.3.0]",
+      "Incursa.Tabular.Pipelines/2.3.0",
+      "Incursa.Types.Primitives/[2.1.0]"
+    ],
+    "functionalResult": "PASS prepared=110 rows=1 rejected=0",
+    "assemblyResult": "Incursa.Tabular/2.3.0.0 and Incursa.Tabular.Transforms/2.3.0.0 loaded and executed together"
+  },
+  "adoption": {
+    "auditableReportsDirectPackageReferences": [],
+    "preparedDataProducerRecommendation": "An upstream net10.0 producer may exact-pin Incursa.Tabular and Incursa.Tabular.Transforms 2.3.0 using the recorded lock. It must finish calculations before emitting canonical artifact JSON at the Auditable Reports boundary.",
+    "rendererBoundary": "The report compiler and renderers consume prepared values and do not execute Tabular transforms or business calculations.",
+    "historicalCoordinateDisposition": "Incursa.Tabular 2.2.0 remains excluded because that coordinate served differing package contents and its extension graph was runtime-incoherent. It is not present in the current fixture or lock.",
+    "deferred": "The broader 22-package ecosystem was published by the owning release workflow, but Auditable Reports claims qualification only for the exact prepared-data producer closure exercised here. Renderer distribution and 390 px mobile qualification remain separately blocked."
+  }
+}

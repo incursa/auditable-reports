@@ -1,0 +1,34 @@
+{
+  "candidate": "RPT-C09",
+  "preparedAt": "2026-11-29",
+  "repository": "incursa/auditable-reports",
+  "base": "afd7f2f55c0ac052bfb18fd1a79e04cf5a2053af",
+  "includedHeads": {
+    "RPT-C01": "2af4c217f8249f865cd97c97056426f8dcbb582d",
+    "RPT-C02": "823c9b20b8ee43dcfff21a040d7dbcd129370a80",
+    "RPT-C03": "658e93daaf93c81c8844577f309544021970c078",
+    "RPT-C04": "e70f68512d32843dd44fca628d89c169d3a93f7a",
+    "RPT-C05": "11923cee6bd792225c688c19f5b9590bf1671a30",
+    "RPT-C07": "771b97d566fa9f78edcbff16da78c92af3636bab",
+    "artifactReferenceParity": "4ec3322747e31cce3d9e1ff1704f674aef8bee98",
+    "versionedArtifactSchema": "ed7fbed1154dca01a9618c2a5a1c6263857b1147",
+    "portableContractChecks": "7212e11c4a88c00e17ea28e9887f24b15f2c975b"
+  },
+  "consumers": {
+    "auditableReportsVsce": "8293b28a1849d7b022eb02607101b05286b00ede",
+    "businessMetrics": "9a65749a9b397cc29adc879d52f9f468e7c1ebcd"
+  },
+  "standard": {
+    "version": "0.1.0-rc.1",
+    "sourceCommit": "afb4885980bdcbe250bb18fd07948c8999450330",
+    "manifestSha256": "22ef8a5347aaa2b430ff5fbca8495f54a0e078ffbcc12d92d9f38389a47fbe98",
+    "schemaSha256": "27fbfef7d11743adaa5f95b14e16b9f9e71fd9de522e3a9f7e22e62c12e88ddb",
+    "payloadSha256": "0643a8067ed5684dcbaa29da5c9a206af813c142d1a7620bce2a81bddedd4b92",
+    "corpusSha256": "b4ab6783a4693069a9eb5f0f96f01f49ae70bf56bb10ba9d9499a5e9c4b554a2"
+  },
+  "businessMetricsArtifact": {
+    "kind": "synthetic-independent-producer-proof",
+    "sha256": "42eda87541f7dc34e8f5db620277d9aaf776c9506f9700fd36a6e611d98b85d8"
+  }
+}
+

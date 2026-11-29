@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0": {
+      "Incursa.Tabular": {
+        "type": "Direct",
+        "requested": "[2.3.0, 2.3.0]",
+        "resolved": "2.3.0",
+        "contentHash": "vw+OndYEaJUjvorg0iCUWAgnixr0e8L04M5jN21GzWx8CKdK5fL2jiZygYCU2SNvaEVQgboFZghvlHAO1FKzrQ==",
+        "dependencies": {
+          "Incursa.Types.Primitives": "[2.1.0]"
+        }
+      },
+      "Incursa.Tabular.Transforms": {
+        "type": "Direct",
+        "requested": "[2.3.0, 2.3.0]",
+        "resolved": "2.3.0",
+        "contentHash": "LP3VbtTYZE+kIsVnK2AXABwCoD3YnNRk1rV7EOJzBeKWyAUZFekt6k6DLqBAnL8+yRjfAfZ2ik0fHyQm5m8Oyw==",
+        "dependencies": {
+          "Incursa.Tabular": "2.3.0",
+          "Incursa.Tabular.Pipelines": "2.3.0"
+        }
+      },
+      "Incursa.Tabular.Pipelines": {
+        "type": "Transitive",
+        "resolved": "2.3.0",
+        "contentHash": "99C+j0Kqcy9jCxSFv/u6D6tBQZTtEtq6NZZEq2D1ZzsO2K8Xumj3NxP+SonaqDwWCJI1oj9o6Xoy0gh0chRrSg==",
+        "dependencies": {
+          "Incursa.Tabular": "2.3.0"
+        }
+      },
+      "Incursa.Types.Primitives": {
+        "type": "Transitive",
+        "resolved": "2.1.0",
+        "contentHash": "mbvvmJE7covQqrllN5khWkhxSZ5o8zTlbgRWYRY0mEuNbvknh2wboTgE54D9XlwlKSxhcqNeuiz4tKRahZdQAA=="
+      }
+    }
+  }
+}

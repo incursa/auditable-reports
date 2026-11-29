@@ -1,0 +1,313 @@
+{
+  "modelVersion": "common-report-model.draft-0",
+  "id": "delivery_operations_review",
+  "title": "Delivery Operations Review",
+  "description": "Synthetic multi-region delivery portfolio proving shared content with responsive and paginated profiles.",
+  "content": [
+    {
+      "id": "executive_summary",
+      "kind": "narrative",
+      "markdown": "## Executive Summary\nThis synthetic portfolio contains 112 prepared project rows across four regions. The forecast and variance values below are saved results, not renderer calculations. The proof intentionally stresses growing tables, group boundaries, prepared subtotals, responsive table overflow, and physical pagination.",
+      "sourceId": "delivery_snapshot",
+      "requires": [
+        "content.narrative"
+      ]
+    },
+    {
+      "id": "portfolio_metrics",
+      "kind": "metrics",
+      "measureIds": [
+        "portfolio_budget",
+        "portfolio_forecast",
+        "portfolio_variance",
+        "portfolio_projects",
+        "portfolio_at_risk"
+      ],
+      "sourceId": "delivery_snapshot",
+      "requires": [
+        "content.metrics"
+      ]
+    },
+    {
+      "id": "regional_variance",
+      "kind": "visualization",
+      "visualizationVersion": "prepared-visualization.draft-0",
+      "visualKind": "bar",
+      "title": "Prepared variance by region",
+      "textAlternative": "The chart compares the four saved regional variance values; exact values remain in the semantic table.",
+      "dataset": "regional_summary",
+      "sourceId": "delivery_snapshot",
+      "nullPolicy": "error",
+      "encoding": {
+        "x": {
+          "field": "region",
+          "type": "nominal",
+          "label": "Region"
+        },
+        "y": {
+          "field": "variance",
+          "type": "quantitative",
+          "label": "Variance",
+          "format": "currency",
+          "unit": "USD"
+        }
+      },
+      "series": [
+        {
+          "id": "variance",
+          "label": "Variance",
+          "valueField": "variance"
+        }
+      ],
+      "scales": {
+        "y": {
+          "zero": true
+        }
+      },
+      "tableAlternative": {
+        "dataset": "regional_summary",
+        "fields": [
+          "region",
+          "variance"
+        ]
+      },
+      "requires": [
+        "visual.bar",
+        "visual.table-alternative"
+      ]
+    },
+    {
+      "id": "portfolio_detail_intro",
+      "kind": "narrative",
+      "markdown": "## Regional Detail\nEach region is an explicit logical group. Its subtotal cards bind to a prepared one-row summary dataset, followed by a 28-row detail dataset. Paginated output may split an oversize group but must repeat the table header and preserve running page content.",
+      "sourceId": "delivery_snapshot",
+      "requires": [
+        "content.narrative"
+      ]
+    },
+    {
+      "id": "regional_projects",
+      "kind": "grouped-table",
+      "sourceId": "delivery_snapshot",
+      "columns": [
+        {
+          "field": "project_id",
+          "label": "Project",
+          "format": "text",
+          "role": "item"
+        },
+        {
+          "field": "project",
+          "label": "Initiative",
+          "format": "text",
+          "role": "narrative"
+        },
+        {
+          "field": "owner",
+          "label": "Owner",
+          "format": "text",
+          "role": "owner"
+        },
+        {
+          "field": "status",
+          "label": "Status",
+          "format": "text",
+          "role": "status"
+        },
+        {
+          "field": "budget",
+          "label": "Budget",
+          "format": "currency",
+          "role": "amount"
+        },
+        {
+          "field": "forecast",
+          "label": "Forecast",
+          "format": "currency",
+          "role": "amount"
+        },
+        {
+          "field": "variance",
+          "label": "Variance",
+          "format": "currency",
+          "role": "amount"
+        },
+        {
+          "field": "completion_percent",
+          "label": "Complete",
+          "format": "percent"
+        }
+      ],
+      "initialSort": {
+        "field": "project_id",
+        "direction": "asc"
+      },
+      "groups": [
+        {
+          "id": "north",
+          "title": "North region",
+          "description": "Prepared delivery detail for north region, grouped by the logical report rather than by the renderer.",
+          "dataset": "north_projects",
+          "measureIds": [
+            "north_budget",
+            "north_forecast",
+            "north_variance",
+            "north_projects",
+            "north_at_risk"
+          ],
+          "subtotalLabel": "Prepared north region subtotal values appear above this growing detail table."
+        },
+        {
+          "id": "south",
+          "title": "South region",
+          "description": "Prepared delivery detail for south region, grouped by the logical report rather than by the renderer.",
+          "dataset": "south_projects",
+          "measureIds": [
+            "south_budget",
+            "south_forecast",
+            "south_variance",
+            "south_projects",
+            "south_at_risk"
+          ],
+          "subtotalLabel": "Prepared south region subtotal values appear above this growing detail table."
+        },
+        {
+          "id": "central",
+          "title": "Central region",
+          "description": "Prepared delivery detail for central region, grouped by the logical report rather than by the renderer.",
+          "dataset": "central_projects",
+          "measureIds": [
+            "central_budget",
+            "central_forecast",
+            "central_variance",
+            "central_projects",
+            "central_at_risk"
+          ],
+          "subtotalLabel": "Prepared central region subtotal values appear above this growing detail table."
+        },
+        {
+          "id": "west",
+          "title": "West region",
+          "description": "Prepared delivery detail for west region, grouped by the logical report rather than by the renderer.",
+          "dataset": "west_projects",
+          "measureIds": [
+            "west_budget",
+            "west_forecast",
+            "west_variance",
+            "west_projects",
+            "west_at_risk"
+          ],
+          "subtotalLabel": "Prepared west region subtotal values appear above this growing detail table."
+        }
+      ],
+      "requires": [
+        "table.basic",
+        "table.grouping",
+        "table.prepared-subtotals"
+      ]
+    },
+    {
+      "id": "method_and_limitations",
+      "kind": "narrative",
+      "markdown": "## Method and Limitations\nAll content is synthetic. The current artifact has no first-class dynamic group region, so the bounded lowering expands four explicit group sections. This proves data/content reuse and target profiles without freezing new canonical artifact semantics. Excel and embedded profiles are specified but not rendered by this proof.",
+      "sourceId": "delivery_snapshot",
+      "requires": [
+        "content.narrative"
+      ]
+    }
+  ],
+  "profiles": {
+    "responsive": {
+      "target": "responsive-html",
+      "unsupported": "error",
+      "capabilities": [
+        "content.narrative",
+        "content.metrics",
+        "table.basic",
+        "table.grouping",
+        "table.prepared-subtotals",
+        "visual.bar",
+        "visual.table-alternative"
+      ],
+      "viewport": {
+        "minimumWidthPx": 390
+      },
+      "tables": {
+        "wideBehavior": "horizontal-scroll",
+        "stickyHeader": true,
+        "groupContext": "inline"
+      },
+      "artifactReportConfig": {
+        "orientation": "landscape",
+        "pageSize": "Letter"
+      }
+    },
+    "paginated": {
+      "target": "paginated",
+      "unsupported": "error",
+      "capabilities": [
+        "content.narrative",
+        "content.metrics",
+        "table.basic",
+        "table.grouping",
+        "table.prepared-subtotals",
+        "visual.bar",
+        "visual.table-alternative",
+        "pagination.running-content"
+      ],
+      "page": {
+        "size": "Letter",
+        "orientation": "landscape"
+      },
+      "runningContent": {
+        "header": "report-title",
+        "footer": "as-of-and-page-number"
+      },
+      "tables": {
+        "repeatHeader": true,
+        "keepGroup": "if-possible",
+        "oversizeGroup": "split-with-repeated-header",
+        "horizontalOverflow": "error"
+      },
+      "artifactReportConfig": {
+        "orientation": "landscape",
+        "pageSize": "Letter",
+        "pdfName": "delivery-operations-review.pdf"
+      }
+    },
+    "spreadsheet": {
+      "target": "spreadsheet",
+      "unsupported": "table-fallback",
+      "capabilities": [
+        "content.narrative",
+        "content.metrics",
+        "table.basic",
+        "table.grouping",
+        "table.prepared-subtotals",
+        "visual.table-alternative"
+      ],
+      "sheets": {
+        "summary": "Summary",
+        "detailPattern": "{group}",
+        "sources": "Sources"
+      }
+    },
+    "embedded": {
+      "target": "embedded-app",
+      "unsupported": "host-action",
+      "capabilities": [
+        "content.narrative",
+        "content.metrics",
+        "table.basic",
+        "table.grouping",
+        "table.prepared-subtotals",
+        "visual.bar",
+        "visual.table-alternative"
+      ],
+      "host": {
+        "sourceAction": "open-source-record",
+        "layout": "responsive"
+      }
+    }
+  }
+}

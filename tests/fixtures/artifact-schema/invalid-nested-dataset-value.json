@@ -1,0 +1,22 @@
+{
+  "surface": "report",
+  "manifest": {
+    "version": 1,
+    "surface": "report",
+    "title": "Invalid nested value",
+    "description": "A dataset cell is not scalar.",
+    "generatedAt": "2026-11-28T00:00:00Z",
+    "cards": [],
+    "charts": [],
+    "tables": [],
+    "sources": [{ "id": "source", "label": "Source", "path": "source.json" }],
+    "blocks": [{ "id": "title", "type": "markdown", "body": "# Invalid" }]
+  },
+  "snapshot": {
+    "version": 1,
+    "generatedAt": "2026-11-28T00:00:00Z",
+    "status": "complete",
+    "datasets": { "invalid": [{ "value": { "nested": true } }] }
+  },
+  "sources": [{ "id": "source", "label": "Source", "path": "source.json" }]
+}

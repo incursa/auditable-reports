@@ -1,5 +1,8 @@
 # Auditable Reports
 
+The current canonical artifact contract and compatibility rules are documented
+in [Artifact schema compatibility](docs/ARTIFACT-SCHEMA-COMPATIBILITY.md).
+
 This repository is the source home for Incursa's reusable analytical-report baseline. It contains the `create-auditable-reports` agent skill, a constrained Markdown authoring language, deterministic build utilities, and synthetic golden examples.
 
 The core design decision is simple:
@@ -62,7 +65,7 @@ py skill\create-auditable-reports\scripts\new_report.py `
 Install the pinned browser tooling once, replace every synthetic value and source record, then render:
 
 ```powershell
-npm install
+npm ci
 ```
 
 ```powershell
@@ -125,13 +128,34 @@ py skill\create-auditable-reports\scripts\render_paged_output.py `
 
 The Chart.js stage supports the constrained `bar`, `line`, `pie`, and `scatter` forms and leaves the exact-value semantic table beside every embedded chart. The Report Markdown compiler exposes all four with bounded row counts and numeric validation for scatter x-values. If a report has no charts, pass `report_print.html` directly to Paged.js. The same pagination command creates a browser preview when the output ends in `.html`. Both browser-controlled stages use installed Chrome or Edge and block remote requests by default.
 
+### Linux prerequisites
+
+Linux workers need Node 22, Python 3.13, PowerShell 7 (`pwsh`), and a local
+Chrome or Chromium executable. Install the locked Node dependencies with
+`npm ci`. The Chart.js and Paged.js wrappers discover `chromium`,
+`chromium-browser`, or `google-chrome` on `PATH`; alternatively pass
+`--browser /absolute/path/to/chromium` or set `PUPPETEER_EXECUTABLE_PATH` or
+`CHROMIUM_EXECUTABLE_PATH`. Successful wrappers print the selected browser in
+their verification receipt.
+
+The interactive renderer is supplied by the installed Data Analytics plugin.
+Set `DATA_ANALYTICS_PLUGIN_ROOT` to its non-secret installation directory or
+pass `render_report.py --plugin-root /absolute/plugin/root`. The root must
+contain `skills/build-report/scripts/deliver_portable_artifact.mjs`; do not
+commit machine-local plugin paths. A `structural_only` renderer receipt proves
+the fallback structure, not browser rendering. Preserve the semantic fallback,
+disclose that limitation, and obtain a browser-verified receipt before claiming
+visual qualification. Chart.js and Paged.js block remote requests by default;
+do not use Paged.js `--allow-remote` without explicit review.
+
 ## Current boundaries
 
 - The interactive renderer is supplied by the installed Data Analytics plugin; this repo intentionally does not fork that runtime.
 - Chart.js 4.5.1 is the pinned build-time adapter for selected print visuals; it does not replace the interactive renderer, artifact, or semantic chart tables.
 - Paged.js 0.4.3 is the pinned print-pagination engine; it does not replace the interactive renderer or canonical artifact.
 - The project-health fixture is synthetic and must never be presented as operational evidence.
-- The artifact contract is documented but does not yet have a versioned JSON Schema.
+- The canonical artifact is enforced by the versioned v1 JSON Schema; semantic
+  cross-reference checks remain complementary.
 - Report Markdown v0.1 is intentionally constrained to ordinary Markdown plus metrics, optional bar/line/pie/scatter charts, semantic tables, and figure directives.
 - The repository is licensed under Apache-2.0. Third-party runtime packages
   retain their own licenses as recorded in `THIRD_PARTY_NOTICES.md`.

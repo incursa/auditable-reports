@@ -1,0 +1,280 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:incursa:auditable-reports:artifact:v1",
+  "title": "Auditable Reports canonical artifact v1",
+  "description": "Versioned schema for the current artifact.json contract. This describes the existing contract and does not authorize a new authoring format.",
+  "type": "object",
+  "required": ["surface", "manifest", "snapshot", "sources"],
+  "properties": {
+    "surface": { "const": "report" },
+    "reportConfig": { "$ref": "#/$defs/reportConfig" },
+    "manifest": { "$ref": "#/$defs/manifest" },
+    "snapshot": { "$ref": "#/$defs/snapshot" },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/source" }
+    },
+    "evidence": { "$ref": "#/$defs/evidence" }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,127}$"
+    },
+    "nonEmptyString": { "type": "string", "minLength": 1 },
+    "scalar": {
+      "anyOf": [
+        { "type": "string" },
+        { "type": "number" },
+        { "type": "boolean" },
+        { "type": "null" }
+      ]
+    },
+    "reportConfig": {
+      "type": "object",
+      "properties": {
+        "documentType": { "type": "string", "enum": ["report", "decision-brief", "incident-review", "project-status", "lesson", "journal", "technical"] },
+        "orientation": { "type": "string", "enum": ["portrait", "landscape"] },
+        "pageSize": { "type": "string", "enum": ["Letter", "Legal", "A4"] },
+        "sourceDisplay": { "type": "string", "enum": ["visible", "hidden"] },
+        "dateDisplay": { "type": "string", "enum": ["timestamp", "date-only", "hidden"] },
+        "pdfName": { "type": "string", "minLength": 5, "pattern": "\\.pdf$" }
+      },
+      "additionalProperties": false
+    },
+    "sourceSummary": {
+      "type": "object",
+      "required": ["id", "label", "path"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "label": { "$ref": "#/$defs/nonEmptyString" },
+        "path": { "$ref": "#/$defs/nonEmptyString" }
+      },
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "required": ["id", "label", "path"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "label": { "$ref": "#/$defs/nonEmptyString" },
+        "path": { "$ref": "#/$defs/nonEmptyString" },
+        "cutoff": { "type": "string" },
+        "description": { "type": "string" },
+        "query": { "type": "object" },
+        "files": { "type": "array" },
+        "methods": { "type": "array" },
+        "notes": { "type": "array" }
+      },
+      "additionalProperties": true
+    },
+    "metric": {
+      "type": "object",
+      "required": ["label", "field"],
+      "properties": {
+        "label": { "$ref": "#/$defs/nonEmptyString" },
+        "field": { "$ref": "#/$defs/nonEmptyString" },
+        "format": { "type": "string", "enum": ["number", "currency", "percent", "text", "date"] },
+        "signed": { "type": "boolean" }
+      },
+      "additionalProperties": true
+    },
+    "card": {
+      "type": "object",
+      "required": ["id", "dataset", "sourceId", "metrics"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "description": { "type": "string" },
+        "dataset": { "$ref": "#/$defs/id" },
+        "sourceId": { "$ref": "#/$defs/id" },
+        "metrics": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/metric" } }
+      },
+      "additionalProperties": true
+    },
+    "encoding": {
+      "type": "object",
+      "required": ["field", "type"],
+      "properties": {
+        "field": { "$ref": "#/$defs/nonEmptyString" },
+        "type": { "type": "string", "enum": ["nominal", "ordinal", "quantitative", "temporal", "text"] },
+        "label": { "type": "string" },
+        "format": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "chart": {
+      "type": "object",
+      "required": ["id", "title", "type", "dataset", "sourceId", "encodings"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "$ref": "#/$defs/nonEmptyString" },
+        "subtitle": { "type": "string" },
+        "type": { "type": "string", "enum": ["bar", "line", "scatter", "pie"] },
+        "dataset": { "$ref": "#/$defs/id" },
+        "sourceId": { "$ref": "#/$defs/id" },
+        "encodings": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "oneOf": [
+              { "$ref": "#/$defs/encoding" },
+              { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/encoding" } }
+            ]
+          }
+        },
+        "valueFormat": { "type": "string" },
+        "intent": { "type": "string" },
+        "layout": { "type": "string" },
+        "maxRows": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": true
+    },
+    "column": {
+      "type": "object",
+      "required": ["field", "label"],
+      "properties": {
+        "field": { "$ref": "#/$defs/nonEmptyString" },
+        "label": { "$ref": "#/$defs/nonEmptyString" },
+        "type": { "type": "string", "enum": ["text", "date"] },
+        "format": { "type": "string", "enum": ["number", "currency", "percent"] },
+        "role": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "table": {
+      "type": "object",
+      "required": ["id", "title", "dataset", "sourceId", "columns"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "$ref": "#/$defs/nonEmptyString" },
+        "subtitle": { "type": "string" },
+        "dataset": { "$ref": "#/$defs/id" },
+        "sourceId": { "$ref": "#/$defs/id" },
+        "columns": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/column" } },
+        "defaultSort": {
+          "type": "object",
+          "required": ["field", "direction"],
+          "properties": {
+            "field": { "$ref": "#/$defs/nonEmptyString" },
+            "direction": { "type": "string", "enum": ["asc", "desc"] }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": true
+    },
+    "block": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["id", "type", "body"],
+          "properties": {
+            "id": { "$ref": "#/$defs/id" },
+            "type": { "const": "markdown" },
+            "body": { "type": "string" },
+            "sourceId": { "$ref": "#/$defs/id" },
+            "keepTogether": { "type": "boolean" }
+          },
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "required": ["id", "type", "cardIds"],
+          "properties": {
+            "id": { "$ref": "#/$defs/id" },
+            "type": { "const": "metric-strip" },
+            "cardIds": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" } },
+            "keepTogether": { "type": "boolean" }
+          },
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "required": ["id", "type", "chartId"],
+          "properties": {
+            "id": { "$ref": "#/$defs/id" },
+            "type": { "const": "chart" },
+            "chartId": { "$ref": "#/$defs/id" }
+          },
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "required": ["id", "type", "tableId"],
+          "properties": {
+            "id": { "$ref": "#/$defs/id" },
+            "type": { "const": "table" },
+            "tableId": { "$ref": "#/$defs/id" }
+          },
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "required": ["id", "type", "body"],
+          "properties": {
+            "id": { "$ref": "#/$defs/id" },
+            "type": { "const": "html" },
+            "body": { "type": "string" },
+            "sourceId": { "$ref": "#/$defs/id" }
+          },
+          "additionalProperties": true
+        }
+      ]
+    },
+    "manifest": {
+      "type": "object",
+      "required": ["version", "surface", "title", "description", "generatedAt", "cards", "charts", "tables", "sources", "blocks"],
+      "properties": {
+        "version": { "const": 1 },
+        "surface": { "const": "report" },
+        "title": { "$ref": "#/$defs/nonEmptyString" },
+        "description": { "type": "string" },
+        "generatedAt": { "$ref": "#/$defs/nonEmptyString" },
+        "cards": { "type": "array", "items": { "$ref": "#/$defs/card" } },
+        "charts": { "type": "array", "items": { "$ref": "#/$defs/chart" } },
+        "tables": { "type": "array", "items": { "$ref": "#/$defs/table" } },
+        "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/sourceSummary" } },
+        "blocks": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/block" } }
+      },
+      "additionalProperties": true
+    },
+    "datasetRow": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/scalar" }
+    },
+    "snapshot": {
+      "type": "object",
+      "required": ["version", "generatedAt", "status", "datasets"],
+      "properties": {
+        "version": { "const": 1 },
+        "generatedAt": { "$ref": "#/$defs/nonEmptyString" },
+        "status": { "type": "string", "enum": ["complete", "partial", "incomplete", "unavailable", "fixture"] },
+        "datasets": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": { "type": "array", "items": { "$ref": "#/$defs/datasetRow" } }
+        }
+      },
+      "additionalProperties": true
+    },
+    "evidenceItem": {
+      "type": "object",
+      "required": ["id"],
+      "properties": { "id": { "$ref": "#/$defs/id" } },
+      "additionalProperties": true
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "requirements": { "type": "array", "items": { "$ref": "#/$defs/evidenceItem" } },
+        "conflicts": { "type": "array", "items": { "$ref": "#/$defs/evidenceItem" } },
+        "decisions": { "type": "array", "items": { "$ref": "#/$defs/evidenceItem" } },
+        "assumptions": { "type": "array", "items": { "$ref": "#/$defs/evidenceItem" } },
+        "recommendations": { "type": "array", "items": { "$ref": "#/$defs/evidenceItem" } }
+      },
+      "additionalProperties": true
+    }
+  }
+}
