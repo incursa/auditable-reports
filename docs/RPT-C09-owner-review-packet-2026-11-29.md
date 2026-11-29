@@ -16,11 +16,11 @@ portable Windows/Linux contract checks. Treat the common logical model and
 cross-target presentation profiles as proved experiments, not production API.
 
 Adopt no new direct .NET dependency in Auditable Reports. Published
-`Incursa.Tabular 2.2.0` is qualified for an upstream `net10.0` producer and
-preserves the exact decimal reference value `110`; the compiler continues to
-consume canonical artifact JSON. `Incursa.Tabular.Transforms 2.2.0` is not
-adoptable because its published runtime requires `Incursa.Tabular` assembly
-version `2.2.0.0`, while the published core DLL is version `0.2.0.0`.
+`Incursa.Tabular` and `Incursa.Tabular.Transforms` `2.3.0` are qualified with
+an exact lock for an upstream `net10.0` producer and preserve the exact decimal
+reference value `110`; the compiler continues to consume canonical artifact
+JSON. The report compiler and renderers do not execute Tabular transforms or
+business calculations.
 
 Do not claim a supported end-to-end interactive report distribution yet. The
 installed Data Analytics 1.2.2 bundle does not contain the adapter entry point
@@ -78,7 +78,7 @@ promoted or published.
 | Bounded proof | A realistic 1,200-row delivery report shares prepared content across responsive and paginated profiles, with grouping, subtotals, repeated table/page content, physical pagination, and deterministic materialized output. |
 | Bounded proof | RDL, Crystal, Power BI semantic models, and Vega-Lite informed a model-plus-profiles design. The proof rejects one universal geometry or interaction definition. |
 | Bounded proof | Business Metrics emits the already calculated decimal value `110` plus definition, dataset, unit, scope, hash, source fingerprint, and calculation policy. Auditable Reports v1 schema independently accepts artifact SHA-256 `42eda87541f7dc34e8f5db620277d9aaf776c9506f9700fd36a6e611d98b85d8`; no renderer recomputation is present. |
-| Qualified upstream option | Published `Incursa.Tabular 2.2.0` package-only consumption passes an independent exact-decimal row case. It is an optional producer implementation, not part of the compiler or renderer. |
+| Qualified upstream option | Published `Incursa.Tabular` and `Incursa.Tabular.Transforms` `2.3.0` restore from the private feed with an exact lock and pass an independent exact-decimal transform. They are an optional producer implementation, not part of the compiler or renderer. |
 
 The print adapters share evaluated content, identity, reading order, exact
 values, provenance references, groups, and visualization intent with HTML.
@@ -100,18 +100,15 @@ workbook structure remain target-specific.
 - Business Metrics' broader Standard projection currently fails its pinned
   native-schema check; that separately owned RC1 reconciliation is not hidden by
   the passing report-artifact validation.
-- `Incursa.Tabular.Transforms 2.2.0` restores and compiles but fails at runtime
-  because the published core assembly version is incoherent. Profiling,
-  TimeSeries, DuckDB, Reconciliation, DataPackages, DataIntegration, and
-  Business Metrics were present in merged source but were not published
-  packages at qualification time. They remain upstream gaps, not source-linked
-  Auditable Reports dependencies. The release defect is assigned to the owning
-  repository as [tabular-dotnet issue #43](https://github.com/incursa/tabular-dotnet/issues/43).
-- The `2.2.0` core reference case below is retained as historical defect
-  evidence, not an adoption recommendation. That coordinate served differing
-  package contents and must not be used for a new producer or downstream
-  release. Adoption waits for the immutable, signed, installed-package-qualified
-  successor from Tabular PR #42 and a fresh exact-pin qualification.
+- The broader 22-package Tabular ecosystem is now published at `2.3.0`, but
+  this work claims Auditable Reports integration only for the exact prepared-
+  data producer closure exercised here: Tabular, Transforms, the transitive
+  Pipelines package, and Types.Primitives `2.1.0`. Other extensions are not
+  source-linked Auditable Reports dependencies merely because they exist.
+- The defective `2.2.0` coordinate remains excluded. It served differing
+  package contents and its extension graph was runtime-incoherent; it is not
+  present in the current consumer fixture or dependency lock. Historical defect
+  details remain assigned to [tabular-dotnet issue #43](https://github.com/incursa/tabular-dotnet/issues/43).
 - No packages were published and no release or deployment was performed.
 
 ## Verification ledger
@@ -126,8 +123,9 @@ workbook structure remain target-specific.
 | Tooling dependency audit | `npm audit` reports zero known vulnerabilities after pinning AJV 8.20.0 and Puppeteer Core 25.19.0; the declared Node floor is aligned to the latter at 22.12.0. |
 | Integrated candidate CI run `46239273949` | Success on qualification baseline `f30d2eb041b8da1ee1f9dbc08950ed565f63c0b6`: 5 Node schema cases and 78 Python tests on both Windows and Ubuntu; PowerShell parsing, artifact/HTML validation, and Linux renderer syntax checks passed. |
 | SpecAttest core validation | `val_e1a6f9f78e404628aec3925350942c2f`, 169 draft requirements, zero findings, exact Standard `0.1.0-rc.1` pin. |
-| Historical published Tabular package-only reference | Pass for the retained defect reproduction only: exact decimal `110`, one row, `Incursa.Tabular 2.2.0`; closure pins `Incursa.Types.Primitives 2026.11.28.926`. Do not newly adopt this coordinate. |
-| Published Transforms package-only reference | Fail as expected for release qualification: `FileNotFoundException` for `Incursa.Tabular, Version=2.2.0.0`; exact package hashes are in the adoption record. |
+| Published Tabular package-only reference | Pass from a new empty cache with `--locked-mode --no-http-cache`: exact decimal `110`, one row, zero rejections; direct pins `Incursa.Tabular [2.3.0]` and `Incursa.Tabular.Transforms [2.3.0]`; closure pins Pipelines `2.3.0` and Types.Primitives `[2.1.0]`. |
+| Package and assembly identity | Pass: core and Transforms loaded and executed together at assembly version `2.3.0.0`; nupkg SHA-256 values and lock hash are recorded in the shared-foundation adoption record. |
+| Tabular release provenance | PR `incursa/tabular-dotnet#42`; published source `f0fac02a60a313146f4c2d417af9ca7441892d16`; tag `v2.3.0`; protected promotion run `46310256880` succeeded. |
 
 The adversarial closeout pass found that proof blocks could omit `sourceId` and
 emit schema-invalid cards, charts, or tables. The integrated candidate now
