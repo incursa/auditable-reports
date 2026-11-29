@@ -1,0 +1,22 @@
+{
+  "surface": "report",
+  "manifest": {
+    "version": 1,
+    "surface": "report",
+    "title": "Minimal report",
+    "description": "Independent minimal schema reference case.",
+    "generatedAt": "2026-11-28T00:00:00Z",
+    "cards": [],
+    "charts": [],
+    "tables": [],
+    "sources": [{ "id": "source", "label": "Source", "path": "source.json" }],
+    "blocks": [{ "id": "title", "type": "markdown", "body": "# Minimal report" }]
+  },
+  "snapshot": {
+    "version": 1,
+    "generatedAt": "2026-11-28T00:00:00Z",
+    "status": "complete",
+    "datasets": { "empty": [] }
+  },
+  "sources": [{ "id": "source", "label": "Source", "path": "source.json" }]
+}

@@ -20,6 +20,12 @@ if (-not $pythonCommand) {
 }
 $python = $pythonCommand.Source
 
+Write-Host 'Validating the versioned artifact contract...'
+npm run test:artifact-schema
+if ($LASTEXITCODE -ne 0) {
+    throw 'Artifact schema validation failed.'
+}
+
 function Get-DeterminismHash {
     param(
         [Parameter(Mandatory = $true)][string]$LiteralPath,

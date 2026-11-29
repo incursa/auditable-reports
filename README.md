@@ -1,5 +1,8 @@
 # Auditable Reports
 
+The current canonical artifact contract and compatibility rules are documented
+in [Artifact schema compatibility](docs/ARTIFACT-SCHEMA-COMPATIBILITY.md).
+
 This repository is the source home for Incursa's reusable analytical-report baseline. It contains the `create-auditable-reports` agent skill, a constrained Markdown authoring language, deterministic build utilities, and synthetic golden examples.
 
 The core design decision is simple:
