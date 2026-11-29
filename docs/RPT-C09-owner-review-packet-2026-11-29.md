@@ -59,11 +59,13 @@ are recorded separately in
 
 SpecAttest project `incursa-auditable-reports`, specification `SPEC-001`, has
 169 requirements and remains draft. Core validation
-`val_cb550f4e01514a2192b95cb9e47662b5` reported zero findings against the exact
+`val_e1a6f9f78e404628aec3925350942c2f` reported zero findings against the exact
 Standard `0.1.0-rc.1` tuple. Closeout evidence revisions include `AUTH7 r2`,
 `AUTH8 r2`, `COMP7 r3`, `COMP8 r2`, `COMP29 r4`, `DATA15 r2`, `MODEL4 r3`,
 `MODEL5 r2`, `EVID3 r2`, `PAGE17 r3`, `RESP13 r2`, and `SAFE3 r2`; RPT-C07
 verification requirements are revision 3 where evidence was expanded.
+Shared-foundation evidence advances `DATA9` to revision 4 and `EVID2` to
+revision 3 without changing their normative statements.
 Validation and tests are evidence, not normative approval. No requirement was
 promoted or published.
 
@@ -118,7 +120,7 @@ workbook structure remain target-specific.
 | Business Metrics independent artifact validation | Pass against Auditable Reports v1 schema; exact artifact digest recorded above. |
 | Tooling dependency audit | `npm audit` reports zero known vulnerabilities after pinning AJV 8.20.0 and Puppeteer Core 25.19.0; the declared Node floor is aligned to the latter at 22.12.0. |
 | Integrated candidate CI run `46239273949` | Success on qualification baseline `f30d2eb041b8da1ee1f9dbc08950ed565f63c0b6`: 5 Node schema cases and 78 Python tests on both Windows and Ubuntu; PowerShell parsing, artifact/HTML validation, and Linux renderer syntax checks passed. |
-| SpecAttest core validation | `val_cb550f4e01514a2192b95cb9e47662b5`, 169 draft requirements, zero findings, exact Standard `0.1.0-rc.1` pin. |
+| SpecAttest core validation | `val_e1a6f9f78e404628aec3925350942c2f`, 169 draft requirements, zero findings, exact Standard `0.1.0-rc.1` pin. |
 | Published Tabular package-only reference | Pass: exact decimal `110`, one row, `Incursa.Tabular 2.2.0`; closure pins `Incursa.Types.Primitives 2026.11.28.926`. |
 | Published Transforms package-only reference | Fail as expected for release qualification: `FileNotFoundException` for `Incursa.Tabular, Version=2.2.0.0`; exact package hashes are in the adoption record. |
 
