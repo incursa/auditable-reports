@@ -13,16 +13,16 @@
     "url": "https://github.com/incursa/auditable-reports/issues"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.12.0"
   },
   "scripts": {
     "test:artifact-schema": "node --test tests/artifact-schema.test.mjs",
     "validate:artifacts": "node scripts/validate-artifact-schema.mjs"
   },
   "devDependencies": {
-    "ajv": "8.17.1",
+    "ajv": "8.20.0",
     "chart.js": "4.5.1",
     "pagedjs": "0.4.3",
-    "puppeteer-core": "25.3.0"
+    "puppeteer-core": "25.19.0"
   }
 }

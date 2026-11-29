@@ -62,6 +62,19 @@ class CommonReportModelProofTests(unittest.TestCase):
         with self.assertRaisesRegex(MODULE.ModelError, "unknown source missing_source"):
             MODULE.compile_artifact(definition, self.prepared, "responsive")
 
+    def test_data_bound_block_requires_a_source(self) -> None:
+        definition = deepcopy(self.definition)
+        metrics = next(block for block in definition["content"] if block["kind"] == "metrics")
+        del metrics["sourceId"]
+        with self.assertRaisesRegex(MODULE.ModelError, "kind metrics requires sourceId"):
+            MODULE.compile_artifact(definition, self.prepared, "responsive")
+
+    def test_emitted_data_items_require_known_sources(self) -> None:
+        artifact = MODULE.compile_artifact(self.definition, self.prepared, "responsive")
+        artifact["manifest"]["tables"][0]["sourceId"] = "missing_source"
+        with self.assertRaisesRegex(MODULE.ModelError, "must reference a known source"):
+            MODULE.validate_emitted_artifact(artifact)
+
     def test_visualization_rejects_renderer_side_transforms(self) -> None:
         definition = deepcopy(self.definition)
         definition["content"][3]["transform"] = [{"aggregate": "sum"}]

@@ -281,6 +281,11 @@ def validate_emitted_artifact(artifact: dict[str, Any]) -> None:
     top_sources = require_array(artifact.get("sources"), "artifact.sources")
     require({item["id"] for item in top_sources} == ids_by_kind["source"],
             "emitted manifest and top-level source ids must match")
+    for kind, items in (("card", cards), ("chart", charts), ("table", tables)):
+        for item in items:
+            source_id = item.get("sourceId")
+            require(isinstance(source_id, str) and source_id in ids_by_kind["source"],
+                    f"emitted {kind} {item.get('id', '?')} must reference a known source")
 
 
 def compile_artifact(
@@ -331,7 +336,10 @@ def compile_artifact(
         kind = block.get("kind")
         source_id = block.get("sourceId")
         if source_id is not None:
+            require_id(source_id, f"block {block_id} sourceId")
             require(source_id in source_ids, f"block {block_id} references unknown source {source_id}")
+        if kind in {"metrics", "table", "grouped-table", "visualization"}:
+            require(source_id is not None, f"block {block_id} kind {kind} requires sourceId")
 
         if kind == "narrative":
             compiled: dict[str, Any] = {
