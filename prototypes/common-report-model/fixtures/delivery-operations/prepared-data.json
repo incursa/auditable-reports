@@ -1,0 +1,1617 @@
+{
+  "packageVersion": "report-prepared-data.draft-0",
+  "generatedAt": "2026-11-28T20:00:00Z",
+  "status": "complete",
+  "parameterValues": {
+    "as_of_date": "2026-11-28",
+    "portfolio": "Synthetic national delivery portfolio"
+  },
+  "datasets": {
+    "north_projects": [
+      {
+        "project_id": "NORTH-001",
+        "project": "North region delivery initiative 01",
+        "owner": "Jordan Lee",
+        "status": "Watch",
+        "budget": 153250,
+        "forecast": 153250,
+        "variance": 0,
+        "completion_percent": 0.2,
+        "target_date": "2027-02-04"
+      },
+      {
+        "project_id": "NORTH-002",
+        "project": "North region delivery initiative 02",
+        "owner": "Jordan Lee",
+        "status": "At risk",
+        "budget": 161500,
+        "forecast": 164407,
+        "variance": 2907,
+        "completion_percent": 0.22,
+        "target_date": "2027-03-07"
+      },
+      {
+        "project_id": "NORTH-003",
+        "project": "North region delivery initiative 03",
+        "owner": "Jordan Lee",
+        "status": "On track",
+        "budget": 169750,
+        "forecast": 176880,
+        "variance": 7130,
+        "completion_percent": 0.24,
+        "target_date": "2027-04-10"
+      },
+      {
+        "project_id": "NORTH-004",
+        "project": "North region delivery initiative 04",
+        "owner": "Casey Morgan",
+        "status": "On track",
+        "budget": 178000,
+        "forecast": 189926,
+        "variance": 11926,
+        "completion_percent": 0.26,
+        "target_date": "2027-05-13"
+      },
+      {
+        "project_id": "NORTH-005",
+        "project": "North region delivery initiative 05",
+        "owner": "Jordan Lee",
+        "status": "Watch",
+        "budget": 186250,
+        "forecast": 188299,
+        "variance": 2049,
+        "completion_percent": 0.28,
+        "target_date": "2027-06-16"
+      },
+      {
+        "project_id": "NORTH-006",
+        "project": "North region delivery initiative 06",
+        "owner": "Jordan Lee",
+        "status": "On track",
+        "budget": 194500,
+        "forecast": 189638,
+        "variance": -4862,
+        "completion_percent": 0.3,
+        "target_date": "2027-01-19"
+      },
+      {
+        "project_id": "NORTH-007",
+        "project": "North region delivery initiative 07",
+        "owner": "Jordan Lee",
+        "status": "Watch",
+        "budget": 202750,
+        "forecast": 202750,
+        "variance": 0,
+        "completion_percent": 0.32,
+        "target_date": "2027-02-22"
+      },
+      {
+        "project_id": "NORTH-008",
+        "project": "North region delivery initiative 08",
+        "owner": "Casey Morgan",
+        "status": "At risk",
+        "budget": 211000,
+        "forecast": 214798,
+        "variance": 3798,
+        "completion_percent": 0.34,
+        "target_date": "2027-03-25"
+      },
+      {
+        "project_id": "NORTH-009",
+        "project": "North region delivery initiative 09",
+        "owner": "Jordan Lee",
+        "status": "On track",
+        "budget": 219250,
+        "forecast": 228458,
+        "variance": 9208,
+        "completion_percent": 0.36,
+        "target_date": "2027-04-03"
+      },
+      {
+        "project_id": "NORTH-010",
+        "project": "North region delivery initiative 10",
+        "owner": "Jordan Lee",
+        "status": "On track",
+        "budget": 227500,
+        "forecast": 242742,
+        "variance": 15242,
+        "completion_percent": 0.38,
+        "target_date": "2027-05-06"
+      },
+      {
+        "project_id": "NORTH-011",
+        "project": "North region delivery initiative 11",
+        "owner": "Jordan Lee",
+        "status": "Watch",
+        "budget": 235750,
+        "forecast": 238343,
+        "variance": 2593,
+        "completion_percent": 0.4,
+        "target_date": "2027-06-09"
+      },
+      {
+        "project_id": "NORTH-012",
+        "project": "North region delivery initiative 12",
+        "owner": "Casey Morgan",
+        "status": "On track",
+        "budget": 244000,
+        "forecast": 237900,
+        "variance": -6100,
+        "completion_percent": 0.42,
+        "target_date": "2027-01-12"
+      },
+      {
+        "project_id": "NORTH-013",
+        "project": "North region delivery initiative 13",
+        "owner": "Jordan Lee",
+        "status": "Watch",
+        "budget": 252250,
+        "forecast": 252250,
+        "variance": 0,
+        "completion_percent": 0.44,
+        "target_date": "2027-02-15"
+      },
+      {
+        "project_id": "NORTH-014",
+        "project": "North region delivery initiative 14",
+        "owner": "Jordan Lee",
+        "status": "At risk",
+        "budget": 260500,
+        "forecast": 265189,
+        "variance": 4689,
+        "completion_percent": 0.46,
+        "target_date": "2027-03-18"
+      },
+      {
+        "project_id": "NORTH-015",
+        "project": "North region delivery initiative 15",
+        "owner": "Jordan Lee",
+        "status": "On track",
+        "budget": 268750,
+        "forecast": 280038,
+        "variance": 11288,
+        "completion_percent": 0.48,
+        "target_date": "2027-04-21"
+      },
+      {
+        "project_id": "NORTH-016",
+        "project": "North region delivery initiative 16",
+        "owner": "Casey Morgan",
+        "status": "On track",
+        "budget": 277000,
+        "forecast": 295559,
+        "variance": 18559,
+        "completion_percent": 0.5,
+        "target_date": "2027-05-24"
+      },
+      {
+        "project_id": "NORTH-017",
+        "project": "North region delivery initiative 17",
+        "owner": "Jordan Lee",
+        "status": "Watch",
+        "budget": 285250,
+        "forecast": 288388,
+        "variance": 3138,
+        "completion_percent": 0.52,
+        "target_date": "2027-06-02"
+      },
+      {
+        "project_id": "NORTH-018",
+        "project": "North region delivery initiative 18",
+        "owner": "Jordan Lee",
+        "status": "On track",
+        "budget": 293500,
+        "forecast": 286162,
+        "variance": -7338,
+        "completion_percent": 0.54,
+        "target_date": "2027-01-05"
+      },
+      {
+        "project_id": "NORTH-019",
+        "project": "North region delivery initiative 19",
+        "owner": "Jordan Lee",
+        "status": "Watch",
+        "budget": 301750,
+        "forecast": 301750,
+        "variance": 0,
+        "completion_percent": 0.56,
+        "target_date": "2027-02-08"
+      },
+      {
+        "project_id": "NORTH-020",
+        "project": "North region delivery initiative 20",
+        "owner": "Casey Morgan",
+        "status": "At risk",
+        "budget": 310000,
+        "forecast": 315580,
+        "variance": 5580,
+        "completion_percent": 0.58,
+        "target_date": "2027-03-11"
+      },
+      {
+        "project_id": "NORTH-021",
+        "project": "North region delivery initiative 21",
+        "owner": "Jordan Lee",
+        "status": "On track",
+        "budget": 318250,
+        "forecast": 331616,
+        "variance": 13366,
+        "completion_percent": 0.6,
+        "target_date": "2027-04-14"
+      },
+      {
+        "project_id": "NORTH-022",
+        "project": "North region delivery initiative 22",
+        "owner": "Jordan Lee",
+        "status": "On track",
+        "budget": 326500,
+        "forecast": 348376,
+        "variance": 21876,
+        "completion_percent": 0.62,
+        "target_date": "2027-05-17"
+      },
+      {
+        "project_id": "NORTH-023",
+        "project": "North region delivery initiative 23",
+        "owner": "Jordan Lee",
+        "status": "Watch",
+        "budget": 334750,
+        "forecast": 338432,
+        "variance": 3682,
+        "completion_percent": 0.64,
+        "target_date": "2027-06-20"
+      },
+      {
+        "project_id": "NORTH-024",
+        "project": "North region delivery initiative 24",
+        "owner": "Casey Morgan",
+        "status": "On track",
+        "budget": 343000,
+        "forecast": 334425,
+        "variance": -8575,
+        "completion_percent": 0.66,
+        "target_date": "2027-01-23"
+      },
+      {
+        "project_id": "NORTH-025",
+        "project": "North region delivery initiative 25",
+        "owner": "Jordan Lee",
+        "status": "Watch",
+        "budget": 351250,
+        "forecast": 351250,
+        "variance": 0,
+        "completion_percent": 0.68,
+        "target_date": "2027-02-01"
+      },
+      {
+        "project_id": "NORTH-026",
+        "project": "North region delivery initiative 26",
+        "owner": "Jordan Lee",
+        "status": "At risk",
+        "budget": 359500,
+        "forecast": 365971,
+        "variance": 6471,
+        "completion_percent": 0.7,
+        "target_date": "2027-03-04"
+      },
+      {
+        "project_id": "NORTH-027",
+        "project": "North region delivery initiative 27",
+        "owner": "Jordan Lee",
+        "status": "On track",
+        "budget": 367750,
+        "forecast": 383196,
+        "variance": 15446,
+        "completion_percent": 0.72,
+        "target_date": "2027-04-07"
+      },
+      {
+        "project_id": "NORTH-028",
+        "project": "North region delivery initiative 28",
+        "owner": "Casey Morgan",
+        "status": "On track",
+        "budget": 376000,
+        "forecast": 401192,
+        "variance": 25192,
+        "completion_percent": 0.74,
+        "target_date": "2027-05-10"
+      }
+    ],
+    "north_summary": [
+      {
+        "budget": 7409500,
+        "forecast": 7566765,
+        "variance": 157265,
+        "project_count": 28,
+        "at_risk_count": 5
+      }
+    ],
+    "south_projects": [
+      {
+        "project_id": "SOUTH-001",
+        "project": "South region delivery initiative 01",
+        "owner": "Casey Morgan",
+        "status": "At risk",
+        "budget": 170750,
+        "forecast": 173823,
+        "variance": 3073,
+        "completion_percent": 0.23,
+        "target_date": "2027-03-04"
+      },
+      {
+        "project_id": "SOUTH-002",
+        "project": "South region delivery initiative 02",
+        "owner": "Casey Morgan",
+        "status": "On track",
+        "budget": 179000,
+        "forecast": 186518,
+        "variance": 7518,
+        "completion_percent": 0.25,
+        "target_date": "2027-04-07"
+      },
+      {
+        "project_id": "SOUTH-003",
+        "project": "South region delivery initiative 03",
+        "owner": "Casey Morgan",
+        "status": "On track",
+        "budget": 187250,
+        "forecast": 199796,
+        "variance": 12546,
+        "completion_percent": 0.27,
+        "target_date": "2027-05-10"
+      },
+      {
+        "project_id": "SOUTH-004",
+        "project": "South region delivery initiative 04",
+        "owner": "Riley Patel",
+        "status": "Watch",
+        "budget": 195500,
+        "forecast": 197650,
+        "variance": 2150,
+        "completion_percent": 0.29,
+        "target_date": "2027-06-13"
+      },
+      {
+        "project_id": "SOUTH-005",
+        "project": "South region delivery initiative 05",
+        "owner": "Casey Morgan",
+        "status": "On track",
+        "budget": 203750,
+        "forecast": 198656,
+        "variance": -5094,
+        "completion_percent": 0.31,
+        "target_date": "2027-01-16"
+      },
+      {
+        "project_id": "SOUTH-006",
+        "project": "South region delivery initiative 06",
+        "owner": "Casey Morgan",
+        "status": "Watch",
+        "budget": 212000,
+        "forecast": 212000,
+        "variance": 0,
+        "completion_percent": 0.33,
+        "target_date": "2027-02-19"
+      },
+      {
+        "project_id": "SOUTH-007",
+        "project": "South region delivery initiative 07",
+        "owner": "Casey Morgan",
+        "status": "At risk",
+        "budget": 220250,
+        "forecast": 224214,
+        "variance": 3964,
+        "completion_percent": 0.35,
+        "target_date": "2027-03-22"
+      },
+      {
+        "project_id": "SOUTH-008",
+        "project": "South region delivery initiative 08",
+        "owner": "Riley Patel",
+        "status": "On track",
+        "budget": 228500,
+        "forecast": 238097,
+        "variance": 9597,
+        "completion_percent": 0.37,
+        "target_date": "2027-04-25"
+      },
+      {
+        "project_id": "SOUTH-009",
+        "project": "South region delivery initiative 09",
+        "owner": "Casey Morgan",
+        "status": "On track",
+        "budget": 236750,
+        "forecast": 252612,
+        "variance": 15862,
+        "completion_percent": 0.39,
+        "target_date": "2027-05-03"
+      },
+      {
+        "project_id": "SOUTH-010",
+        "project": "South region delivery initiative 10",
+        "owner": "Casey Morgan",
+        "status": "Watch",
+        "budget": 245000,
+        "forecast": 247695,
+        "variance": 2695,
+        "completion_percent": 0.41,
+        "target_date": "2027-06-06"
+      },
+      {
+        "project_id": "SOUTH-011",
+        "project": "South region delivery initiative 11",
+        "owner": "Casey Morgan",
+        "status": "On track",
+        "budget": 253250,
+        "forecast": 246919,
+        "variance": -6331,
+        "completion_percent": 0.43,
+        "target_date": "2027-01-09"
+      },
+      {
+        "project_id": "SOUTH-012",
+        "project": "South region delivery initiative 12",
+        "owner": "Riley Patel",
+        "status": "Watch",
+        "budget": 261500,
+        "forecast": 261500,
+        "variance": 0,
+        "completion_percent": 0.45,
+        "target_date": "2027-02-12"
+      },
+      {
+        "project_id": "SOUTH-013",
+        "project": "South region delivery initiative 13",
+        "owner": "Casey Morgan",
+        "status": "At risk",
+        "budget": 269750,
+        "forecast": 274606,
+        "variance": 4856,
+        "completion_percent": 0.47,
+        "target_date": "2027-03-15"
+      },
+      {
+        "project_id": "SOUTH-014",
+        "project": "South region delivery initiative 14",
+        "owner": "Casey Morgan",
+        "status": "On track",
+        "budget": 278000,
+        "forecast": 289676,
+        "variance": 11676,
+        "completion_percent": 0.49,
+        "target_date": "2027-04-18"
+      },
+      {
+        "project_id": "SOUTH-015",
+        "project": "South region delivery initiative 15",
+        "owner": "Casey Morgan",
+        "status": "On track",
+        "budget": 286250,
+        "forecast": 305429,
+        "variance": 19179,
+        "completion_percent": 0.51,
+        "target_date": "2027-05-21"
+      },
+      {
+        "project_id": "SOUTH-016",
+        "project": "South region delivery initiative 16",
+        "owner": "Riley Patel",
+        "status": "Watch",
+        "budget": 294500,
+        "forecast": 297740,
+        "variance": 3240,
+        "completion_percent": 0.53,
+        "target_date": "2027-06-24"
+      },
+      {
+        "project_id": "SOUTH-017",
+        "project": "South region delivery initiative 17",
+        "owner": "Casey Morgan",
+        "status": "On track",
+        "budget": 302750,
+        "forecast": 295181,
+        "variance": -7569,
+        "completion_percent": 0.55,
+        "target_date": "2027-01-02"
+      },
+      {
+        "project_id": "SOUTH-018",
+        "project": "South region delivery initiative 18",
+        "owner": "Casey Morgan",
+        "status": "Watch",
+        "budget": 311000,
+        "forecast": 311000,
+        "variance": 0,
+        "completion_percent": 0.57,
+        "target_date": "2027-02-05"
+      },
+      {
+        "project_id": "SOUTH-019",
+        "project": "South region delivery initiative 19",
+        "owner": "Casey Morgan",
+        "status": "At risk",
+        "budget": 319250,
+        "forecast": 324996,
+        "variance": 5746,
+        "completion_percent": 0.59,
+        "target_date": "2027-03-08"
+      },
+      {
+        "project_id": "SOUTH-020",
+        "project": "South region delivery initiative 20",
+        "owner": "Riley Patel",
+        "status": "On track",
+        "budget": 327500,
+        "forecast": 341255,
+        "variance": 13755,
+        "completion_percent": 0.61,
+        "target_date": "2027-04-11"
+      },
+      {
+        "project_id": "SOUTH-021",
+        "project": "South region delivery initiative 21",
+        "owner": "Casey Morgan",
+        "status": "On track",
+        "budget": 335750,
+        "forecast": 358245,
+        "variance": 22495,
+        "completion_percent": 0.63,
+        "target_date": "2027-05-14"
+      },
+      {
+        "project_id": "SOUTH-022",
+        "project": "South region delivery initiative 22",
+        "owner": "Casey Morgan",
+        "status": "Watch",
+        "budget": 344000,
+        "forecast": 347784,
+        "variance": 3784,
+        "completion_percent": 0.65,
+        "target_date": "2027-06-17"
+      },
+      {
+        "project_id": "SOUTH-023",
+        "project": "South region delivery initiative 23",
+        "owner": "Casey Morgan",
+        "status": "On track",
+        "budget": 352250,
+        "forecast": 343444,
+        "variance": -8806,
+        "completion_percent": 0.67,
+        "target_date": "2027-01-20"
+      },
+      {
+        "project_id": "SOUTH-024",
+        "project": "South region delivery initiative 24",
+        "owner": "Riley Patel",
+        "status": "Watch",
+        "budget": 360500,
+        "forecast": 360500,
+        "variance": 0,
+        "completion_percent": 0.69,
+        "target_date": "2027-02-23"
+      },
+      {
+        "project_id": "SOUTH-025",
+        "project": "South region delivery initiative 25",
+        "owner": "Casey Morgan",
+        "status": "At risk",
+        "budget": 368750,
+        "forecast": 375387,
+        "variance": 6637,
+        "completion_percent": 0.71,
+        "target_date": "2027-03-01"
+      },
+      {
+        "project_id": "SOUTH-026",
+        "project": "South region delivery initiative 26",
+        "owner": "Casey Morgan",
+        "status": "On track",
+        "budget": 377000,
+        "forecast": 392834,
+        "variance": 15834,
+        "completion_percent": 0.73,
+        "target_date": "2027-04-04"
+      },
+      {
+        "project_id": "SOUTH-027",
+        "project": "South region delivery initiative 27",
+        "owner": "Casey Morgan",
+        "status": "On track",
+        "budget": 385250,
+        "forecast": 411062,
+        "variance": 25812,
+        "completion_percent": 0.75,
+        "target_date": "2027-05-07"
+      },
+      {
+        "project_id": "SOUTH-028",
+        "project": "South region delivery initiative 28",
+        "owner": "Riley Patel",
+        "status": "Watch",
+        "budget": 393500,
+        "forecast": 397828,
+        "variance": 4328,
+        "completion_percent": 0.77,
+        "target_date": "2027-06-10"
+      }
+    ],
+    "south_summary": [
+      {
+        "budget": 7899500,
+        "forecast": 8066447,
+        "variance": 166947,
+        "project_count": 28,
+        "at_risk_count": 5
+      }
+    ],
+    "central_projects": [
+      {
+        "project_id": "CENTRAL-001",
+        "project": "Central region delivery initiative 01",
+        "owner": "Riley Patel",
+        "status": "On track",
+        "budget": 188250,
+        "forecast": 196157,
+        "variance": 7907,
+        "completion_percent": 0.26,
+        "target_date": "2027-04-04"
+      },
+      {
+        "project_id": "CENTRAL-002",
+        "project": "Central region delivery initiative 02",
+        "owner": "Riley Patel",
+        "status": "On track",
+        "budget": 196500,
+        "forecast": 209666,
+        "variance": 13166,
+        "completion_percent": 0.28,
+        "target_date": "2027-05-07"
+      },
+      {
+        "project_id": "CENTRAL-003",
+        "project": "Central region delivery initiative 03",
+        "owner": "Riley Patel",
+        "status": "Watch",
+        "budget": 204750,
+        "forecast": 207002,
+        "variance": 2252,
+        "completion_percent": 0.3,
+        "target_date": "2027-06-10"
+      },
+      {
+        "project_id": "CENTRAL-004",
+        "project": "Central region delivery initiative 04",
+        "owner": "Avery Chen",
+        "status": "On track",
+        "budget": 213000,
+        "forecast": 207675,
+        "variance": -5325,
+        "completion_percent": 0.32,
+        "target_date": "2027-01-13"
+      },
+      {
+        "project_id": "CENTRAL-005",
+        "project": "Central region delivery initiative 05",
+        "owner": "Riley Patel",
+        "status": "Watch",
+        "budget": 221250,
+        "forecast": 221250,
+        "variance": 0,
+        "completion_percent": 0.34,
+        "target_date": "2027-02-16"
+      },
+      {
+        "project_id": "CENTRAL-006",
+        "project": "Central region delivery initiative 06",
+        "owner": "Riley Patel",
+        "status": "At risk",
+        "budget": 229500,
+        "forecast": 233631,
+        "variance": 4131,
+        "completion_percent": 0.36,
+        "target_date": "2027-03-19"
+      },
+      {
+        "project_id": "CENTRAL-007",
+        "project": "Central region delivery initiative 07",
+        "owner": "Riley Patel",
+        "status": "On track",
+        "budget": 237750,
+        "forecast": 247736,
+        "variance": 9986,
+        "completion_percent": 0.38,
+        "target_date": "2027-04-22"
+      },
+      {
+        "project_id": "CENTRAL-008",
+        "project": "Central region delivery initiative 08",
+        "owner": "Avery Chen",
+        "status": "On track",
+        "budget": 246000,
+        "forecast": 262482,
+        "variance": 16482,
+        "completion_percent": 0.4,
+        "target_date": "2027-05-25"
+      },
+      {
+        "project_id": "CENTRAL-009",
+        "project": "Central region delivery initiative 09",
+        "owner": "Riley Patel",
+        "status": "Watch",
+        "budget": 254250,
+        "forecast": 257047,
+        "variance": 2797,
+        "completion_percent": 0.42,
+        "target_date": "2027-06-03"
+      },
+      {
+        "project_id": "CENTRAL-010",
+        "project": "Central region delivery initiative 10",
+        "owner": "Riley Patel",
+        "status": "On track",
+        "budget": 262500,
+        "forecast": 255938,
+        "variance": -6562,
+        "completion_percent": 0.44,
+        "target_date": "2027-01-06"
+      },
+      {
+        "project_id": "CENTRAL-011",
+        "project": "Central region delivery initiative 11",
+        "owner": "Riley Patel",
+        "status": "Watch",
+        "budget": 270750,
+        "forecast": 270750,
+        "variance": 0,
+        "completion_percent": 0.46,
+        "target_date": "2027-02-09"
+      },
+      {
+        "project_id": "CENTRAL-012",
+        "project": "Central region delivery initiative 12",
+        "owner": "Avery Chen",
+        "status": "At risk",
+        "budget": 279000,
+        "forecast": 284022,
+        "variance": 5022,
+        "completion_percent": 0.48,
+        "target_date": "2027-03-12"
+      },
+      {
+        "project_id": "CENTRAL-013",
+        "project": "Central region delivery initiative 13",
+        "owner": "Riley Patel",
+        "status": "On track",
+        "budget": 287250,
+        "forecast": 299314,
+        "variance": 12064,
+        "completion_percent": 0.5,
+        "target_date": "2027-04-15"
+      },
+      {
+        "project_id": "CENTRAL-014",
+        "project": "Central region delivery initiative 14",
+        "owner": "Riley Patel",
+        "status": "On track",
+        "budget": 295500,
+        "forecast": 315298,
+        "variance": 19798,
+        "completion_percent": 0.52,
+        "target_date": "2027-05-18"
+      },
+      {
+        "project_id": "CENTRAL-015",
+        "project": "Central region delivery initiative 15",
+        "owner": "Riley Patel",
+        "status": "Watch",
+        "budget": 303750,
+        "forecast": 307091,
+        "variance": 3341,
+        "completion_percent": 0.54,
+        "target_date": "2027-06-21"
+      },
+      {
+        "project_id": "CENTRAL-016",
+        "project": "Central region delivery initiative 16",
+        "owner": "Avery Chen",
+        "status": "On track",
+        "budget": 312000,
+        "forecast": 304200,
+        "variance": -7800,
+        "completion_percent": 0.56,
+        "target_date": "2027-01-24"
+      },
+      {
+        "project_id": "CENTRAL-017",
+        "project": "Central region delivery initiative 17",
+        "owner": "Riley Patel",
+        "status": "Watch",
+        "budget": 320250,
+        "forecast": 320250,
+        "variance": 0,
+        "completion_percent": 0.58,
+        "target_date": "2027-02-02"
+      },
+      {
+        "project_id": "CENTRAL-018",
+        "project": "Central region delivery initiative 18",
+        "owner": "Riley Patel",
+        "status": "At risk",
+        "budget": 328500,
+        "forecast": 334413,
+        "variance": 5913,
+        "completion_percent": 0.6,
+        "target_date": "2027-03-05"
+      },
+      {
+        "project_id": "CENTRAL-019",
+        "project": "Central region delivery initiative 19",
+        "owner": "Riley Patel",
+        "status": "On track",
+        "budget": 336750,
+        "forecast": 350894,
+        "variance": 14144,
+        "completion_percent": 0.62,
+        "target_date": "2027-04-08"
+      },
+      {
+        "project_id": "CENTRAL-020",
+        "project": "Central region delivery initiative 20",
+        "owner": "Avery Chen",
+        "status": "On track",
+        "budget": 345000,
+        "forecast": 368115,
+        "variance": 23115,
+        "completion_percent": 0.64,
+        "target_date": "2027-05-11"
+      },
+      {
+        "project_id": "CENTRAL-021",
+        "project": "Central region delivery initiative 21",
+        "owner": "Riley Patel",
+        "status": "Watch",
+        "budget": 353250,
+        "forecast": 357136,
+        "variance": 3886,
+        "completion_percent": 0.66,
+        "target_date": "2027-06-14"
+      },
+      {
+        "project_id": "CENTRAL-022",
+        "project": "Central region delivery initiative 22",
+        "owner": "Riley Patel",
+        "status": "On track",
+        "budget": 361500,
+        "forecast": 352462,
+        "variance": -9038,
+        "completion_percent": 0.68,
+        "target_date": "2027-01-17"
+      },
+      {
+        "project_id": "CENTRAL-023",
+        "project": "Central region delivery initiative 23",
+        "owner": "Riley Patel",
+        "status": "Watch",
+        "budget": 369750,
+        "forecast": 369750,
+        "variance": 0,
+        "completion_percent": 0.7,
+        "target_date": "2027-02-20"
+      },
+      {
+        "project_id": "CENTRAL-024",
+        "project": "Central region delivery initiative 24",
+        "owner": "Avery Chen",
+        "status": "At risk",
+        "budget": 378000,
+        "forecast": 384804,
+        "variance": 6804,
+        "completion_percent": 0.72,
+        "target_date": "2027-03-23"
+      },
+      {
+        "project_id": "CENTRAL-025",
+        "project": "Central region delivery initiative 25",
+        "owner": "Riley Patel",
+        "status": "On track",
+        "budget": 386250,
+        "forecast": 402473,
+        "variance": 16223,
+        "completion_percent": 0.74,
+        "target_date": "2027-04-01"
+      },
+      {
+        "project_id": "CENTRAL-026",
+        "project": "Central region delivery initiative 26",
+        "owner": "Riley Patel",
+        "status": "On track",
+        "budget": 394500,
+        "forecast": 420932,
+        "variance": 26432,
+        "completion_percent": 0.76,
+        "target_date": "2027-05-04"
+      },
+      {
+        "project_id": "CENTRAL-027",
+        "project": "Central region delivery initiative 27",
+        "owner": "Riley Patel",
+        "status": "Watch",
+        "budget": 402750,
+        "forecast": 407180,
+        "variance": 4430,
+        "completion_percent": 0.78,
+        "target_date": "2027-06-07"
+      },
+      {
+        "project_id": "CENTRAL-028",
+        "project": "Central region delivery initiative 28",
+        "owner": "Avery Chen",
+        "status": "On track",
+        "budget": 411000,
+        "forecast": 400725,
+        "variance": -10275,
+        "completion_percent": 0.8,
+        "target_date": "2027-01-10"
+      }
+    ],
+    "central_summary": [
+      {
+        "budget": 8389500,
+        "forecast": 8548393,
+        "variance": 158893,
+        "project_count": 28,
+        "at_risk_count": 4
+      }
+    ],
+    "west_projects": [
+      {
+        "project_id": "WEST-001",
+        "project": "West region delivery initiative 01",
+        "owner": "Avery Chen",
+        "status": "On track",
+        "budget": 205750,
+        "forecast": 219535,
+        "variance": 13785,
+        "completion_percent": 0.29,
+        "target_date": "2027-05-04"
+      },
+      {
+        "project_id": "WEST-002",
+        "project": "West region delivery initiative 02",
+        "owner": "Avery Chen",
+        "status": "Watch",
+        "budget": 214000,
+        "forecast": 216354,
+        "variance": 2354,
+        "completion_percent": 0.31,
+        "target_date": "2027-06-07"
+      },
+      {
+        "project_id": "WEST-003",
+        "project": "West region delivery initiative 03",
+        "owner": "Avery Chen",
+        "status": "On track",
+        "budget": 222250,
+        "forecast": 216694,
+        "variance": -5556,
+        "completion_percent": 0.33,
+        "target_date": "2027-01-10"
+      },
+      {
+        "project_id": "WEST-004",
+        "project": "West region delivery initiative 04",
+        "owner": "Jordan Lee",
+        "status": "Watch",
+        "budget": 230500,
+        "forecast": 230500,
+        "variance": 0,
+        "completion_percent": 0.35,
+        "target_date": "2027-02-13"
+      },
+      {
+        "project_id": "WEST-005",
+        "project": "West region delivery initiative 05",
+        "owner": "Avery Chen",
+        "status": "At risk",
+        "budget": 238750,
+        "forecast": 243048,
+        "variance": 4298,
+        "completion_percent": 0.37,
+        "target_date": "2027-03-16"
+      },
+      {
+        "project_id": "WEST-006",
+        "project": "West region delivery initiative 06",
+        "owner": "Avery Chen",
+        "status": "On track",
+        "budget": 247000,
+        "forecast": 257374,
+        "variance": 10374,
+        "completion_percent": 0.39,
+        "target_date": "2027-04-19"
+      },
+      {
+        "project_id": "WEST-007",
+        "project": "West region delivery initiative 07",
+        "owner": "Avery Chen",
+        "status": "On track",
+        "budget": 255250,
+        "forecast": 272352,
+        "variance": 17102,
+        "completion_percent": 0.41,
+        "target_date": "2027-05-22"
+      },
+      {
+        "project_id": "WEST-008",
+        "project": "West region delivery initiative 08",
+        "owner": "Jordan Lee",
+        "status": "Watch",
+        "budget": 263500,
+        "forecast": 266398,
+        "variance": 2898,
+        "completion_percent": 0.43,
+        "target_date": "2027-06-25"
+      },
+      {
+        "project_id": "WEST-009",
+        "project": "West region delivery initiative 09",
+        "owner": "Avery Chen",
+        "status": "On track",
+        "budget": 271750,
+        "forecast": 264956,
+        "variance": -6794,
+        "completion_percent": 0.45,
+        "target_date": "2027-01-03"
+      },
+      {
+        "project_id": "WEST-010",
+        "project": "West region delivery initiative 10",
+        "owner": "Avery Chen",
+        "status": "Watch",
+        "budget": 280000,
+        "forecast": 280000,
+        "variance": 0,
+        "completion_percent": 0.47,
+        "target_date": "2027-02-06"
+      },
+      {
+        "project_id": "WEST-011",
+        "project": "West region delivery initiative 11",
+        "owner": "Avery Chen",
+        "status": "At risk",
+        "budget": 288250,
+        "forecast": 293438,
+        "variance": 5188,
+        "completion_percent": 0.49,
+        "target_date": "2027-03-09"
+      },
+      {
+        "project_id": "WEST-012",
+        "project": "West region delivery initiative 12",
+        "owner": "Jordan Lee",
+        "status": "On track",
+        "budget": 296500,
+        "forecast": 308953,
+        "variance": 12453,
+        "completion_percent": 0.51,
+        "target_date": "2027-04-12"
+      },
+      {
+        "project_id": "WEST-013",
+        "project": "West region delivery initiative 13",
+        "owner": "Avery Chen",
+        "status": "On track",
+        "budget": 304750,
+        "forecast": 325168,
+        "variance": 20418,
+        "completion_percent": 0.53,
+        "target_date": "2027-05-15"
+      },
+      {
+        "project_id": "WEST-014",
+        "project": "West region delivery initiative 14",
+        "owner": "Avery Chen",
+        "status": "Watch",
+        "budget": 313000,
+        "forecast": 316443,
+        "variance": 3443,
+        "completion_percent": 0.55,
+        "target_date": "2027-06-18"
+      },
+      {
+        "project_id": "WEST-015",
+        "project": "West region delivery initiative 15",
+        "owner": "Avery Chen",
+        "status": "On track",
+        "budget": 321250,
+        "forecast": 313219,
+        "variance": -8031,
+        "completion_percent": 0.57,
+        "target_date": "2027-01-21"
+      },
+      {
+        "project_id": "WEST-016",
+        "project": "West region delivery initiative 16",
+        "owner": "Jordan Lee",
+        "status": "Watch",
+        "budget": 329500,
+        "forecast": 329500,
+        "variance": 0,
+        "completion_percent": 0.59,
+        "target_date": "2027-02-24"
+      },
+      {
+        "project_id": "WEST-017",
+        "project": "West region delivery initiative 17",
+        "owner": "Avery Chen",
+        "status": "At risk",
+        "budget": 337750,
+        "forecast": 343829,
+        "variance": 6079,
+        "completion_percent": 0.61,
+        "target_date": "2027-03-02"
+      },
+      {
+        "project_id": "WEST-018",
+        "project": "West region delivery initiative 18",
+        "owner": "Avery Chen",
+        "status": "On track",
+        "budget": 346000,
+        "forecast": 360532,
+        "variance": 14532,
+        "completion_percent": 0.63,
+        "target_date": "2027-04-05"
+      },
+      {
+        "project_id": "WEST-019",
+        "project": "West region delivery initiative 19",
+        "owner": "Avery Chen",
+        "status": "On track",
+        "budget": 354250,
+        "forecast": 377985,
+        "variance": 23735,
+        "completion_percent": 0.65,
+        "target_date": "2027-05-08"
+      },
+      {
+        "project_id": "WEST-020",
+        "project": "West region delivery initiative 20",
+        "owner": "Jordan Lee",
+        "status": "Watch",
+        "budget": 362500,
+        "forecast": 366487,
+        "variance": 3987,
+        "completion_percent": 0.67,
+        "target_date": "2027-06-11"
+      },
+      {
+        "project_id": "WEST-021",
+        "project": "West region delivery initiative 21",
+        "owner": "Avery Chen",
+        "status": "On track",
+        "budget": 370750,
+        "forecast": 361481,
+        "variance": -9269,
+        "completion_percent": 0.69,
+        "target_date": "2027-01-14"
+      },
+      {
+        "project_id": "WEST-022",
+        "project": "West region delivery initiative 22",
+        "owner": "Avery Chen",
+        "status": "Watch",
+        "budget": 379000,
+        "forecast": 379000,
+        "variance": 0,
+        "completion_percent": 0.71,
+        "target_date": "2027-02-17"
+      },
+      {
+        "project_id": "WEST-023",
+        "project": "West region delivery initiative 23",
+        "owner": "Avery Chen",
+        "status": "At risk",
+        "budget": 387250,
+        "forecast": 394220,
+        "variance": 6970,
+        "completion_percent": 0.73,
+        "target_date": "2027-03-20"
+      },
+      {
+        "project_id": "WEST-024",
+        "project": "West region delivery initiative 24",
+        "owner": "Jordan Lee",
+        "status": "On track",
+        "budget": 395500,
+        "forecast": 412111,
+        "variance": 16611,
+        "completion_percent": 0.75,
+        "target_date": "2027-04-23"
+      },
+      {
+        "project_id": "WEST-025",
+        "project": "West region delivery initiative 25",
+        "owner": "Avery Chen",
+        "status": "On track",
+        "budget": 403750,
+        "forecast": 430801,
+        "variance": 27051,
+        "completion_percent": 0.77,
+        "target_date": "2027-05-01"
+      },
+      {
+        "project_id": "WEST-026",
+        "project": "West region delivery initiative 26",
+        "owner": "Avery Chen",
+        "status": "Watch",
+        "budget": 412000,
+        "forecast": 416532,
+        "variance": 4532,
+        "completion_percent": 0.79,
+        "target_date": "2027-06-04"
+      },
+      {
+        "project_id": "WEST-027",
+        "project": "West region delivery initiative 27",
+        "owner": "Avery Chen",
+        "status": "On track",
+        "budget": 420250,
+        "forecast": 409744,
+        "variance": -10506,
+        "completion_percent": 0.81,
+        "target_date": "2027-01-07"
+      },
+      {
+        "project_id": "WEST-028",
+        "project": "West region delivery initiative 28",
+        "owner": "Jordan Lee",
+        "status": "Watch",
+        "budget": 428500,
+        "forecast": 428500,
+        "variance": 0,
+        "completion_percent": 0.83,
+        "target_date": "2027-02-10"
+      }
+    ],
+    "west_summary": [
+      {
+        "budget": 8879500,
+        "forecast": 9035154,
+        "variance": 155654,
+        "project_count": 28,
+        "at_risk_count": 4
+      }
+    ],
+    "portfolio_summary": [
+      {
+        "budget": 32578000,
+        "forecast": 33216759,
+        "variance": 638759,
+        "project_count": 112,
+        "at_risk_count": 18
+      }
+    ],
+    "regional_summary": [
+      {
+        "region": "North region",
+        "budget": 7409500,
+        "forecast": 7566765,
+        "variance": 157265,
+        "at_risk_count": 5
+      },
+      {
+        "region": "South region",
+        "budget": 7899500,
+        "forecast": 8066447,
+        "variance": 166947,
+        "at_risk_count": 5
+      },
+      {
+        "region": "Central region",
+        "budget": 8389500,
+        "forecast": 8548393,
+        "variance": 158893,
+        "at_risk_count": 4
+      },
+      {
+        "region": "West region",
+        "budget": 8879500,
+        "forecast": 9035154,
+        "variance": 155654,
+        "at_risk_count": 4
+      }
+    ]
+  },
+  "measures": {
+    "north_budget": {
+      "dataset": "north_summary",
+      "field": "budget",
+      "label": "Group budget",
+      "format": "currency",
+      "description": "Prepared north region group budget.",
+      "evaluationContext": [
+        "as_of_date",
+        "portfolio"
+      ]
+    },
+    "north_forecast": {
+      "dataset": "north_summary",
+      "field": "forecast",
+      "label": "Group forecast",
+      "format": "currency",
+      "description": "Prepared north region group forecast.",
+      "evaluationContext": [
+        "as_of_date",
+        "portfolio"
+      ]
+    },
+    "north_variance": {
+      "dataset": "north_summary",
+      "field": "variance",
+      "label": "Group variance",
+      "format": "currency",
+      "description": "Prepared north region group variance.",
+      "evaluationContext": [
+        "as_of_date",
+        "portfolio"
+      ],
+      "signed": true
+    },
+    "north_projects": {
+      "dataset": "north_summary",
+      "field": "project_count",
+      "label": "Projects",
+      "format": "number",
+      "description": "Prepared north region projects.",
+      "evaluationContext": [
+        "as_of_date",
+        "portfolio"
+      ]
+    },
+    "north_at_risk": {
+      "dataset": "north_summary",
+      "field": "at_risk_count",
+      "label": "At risk",
+      "format": "number",
+      "description": "Prepared north region at risk.",
+      "evaluationContext": [
+        "as_of_date",
+        "portfolio"
+      ]
+    },
+    "south_budget": {
+      "dataset": "south_summary",
+      "field": "budget",
+      "label": "Group budget",
+      "format": "currency",
+      "description": "Prepared south region group budget.",
+      "evaluationContext": [
+        "as_of_date",
+        "portfolio"
+      ]
+    },
+    "south_forecast": {
+      "dataset": "south_summary",
+      "field": "forecast",
+      "label": "Group forecast",
+      "format": "currency",
+      "description": "Prepared south region group forecast.",
+      "evaluationContext": [
+        "as_of_date",
+        "portfolio"
+      ]
+    },
+    "south_variance": {
+      "dataset": "south_summary",
+      "field": "variance",
+      "label": "Group variance",
+      "format": "currency",
+      "description": "Prepared south region group variance.",
+      "evaluationContext": [
+        "as_of_date",
+        "portfolio"
+      ],
+      "signed": true
+    },
+    "south_projects": {
+      "dataset": "south_summary",
+      "field": "project_count",
+      "label": "Projects",
+      "format": "number",
+      "description": "Prepared south region projects.",
+      "evaluationContext": [
+        "as_of_date",
+        "portfolio"
+      ]
+    },
+    "south_at_risk": {
+      "dataset": "south_summary",
+      "field": "at_risk_count",
+      "label": "At risk",
+      "format": "number",
+      "description": "Prepared south region at risk.",
+      "evaluationContext": [
+        "as_of_date",
+        "portfolio"
+      ]
+    },
+    "central_budget": {
+      "dataset": "central_summary",
+      "field": "budget",
+      "label": "Group budget",
+      "format": "currency",
+      "description": "Prepared central region group budget.",
+      "evaluationContext": [
+        "as_of_date",
+        "portfolio"
+      ]
+    },
+    "central_forecast": {
+      "dataset": "central_summary",
+      "field": "forecast",
+      "label": "Group forecast",
+      "format": "currency",
+      "description": "Prepared central region group forecast.",
+      "evaluationContext": [
+        "as_of_date",
+        "portfolio"
+      ]
+    },
+    "central_variance": {
+      "dataset": "central_summary",
+      "field": "variance",
+      "label": "Group variance",
+      "format": "currency",
+      "description": "Prepared central region group variance.",
+      "evaluationContext": [
+        "as_of_date",
+        "portfolio"
+      ],
+      "signed": true
+    },
+    "central_projects": {
+      "dataset": "central_summary",
+      "field": "project_count",
+      "label": "Projects",
+      "format": "number",
+      "description": "Prepared central region projects.",
+      "evaluationContext": [
+        "as_of_date",
+        "portfolio"
+      ]
+    },
+    "central_at_risk": {
+      "dataset": "central_summary",
+      "field": "at_risk_count",
+      "label": "At risk",
+      "format": "number",
+      "description": "Prepared central region at risk.",
+      "evaluationContext": [
+        "as_of_date",
+        "portfolio"
+      ]
+    },
+    "west_budget": {
+      "dataset": "west_summary",
+      "field": "budget",
+      "label": "Group budget",
+      "format": "currency",
+      "description": "Prepared west region group budget.",
+      "evaluationContext": [
+        "as_of_date",
+        "portfolio"
+      ]
+    },
+    "west_forecast": {
+      "dataset": "west_summary",
+      "field": "forecast",
+      "label": "Group forecast",
+      "format": "currency",
+      "description": "Prepared west region group forecast.",
+      "evaluationContext": [
+        "as_of_date",
+        "portfolio"
+      ]
+    },
+    "west_variance": {
+      "dataset": "west_summary",
+      "field": "variance",
+      "label": "Group variance",
+      "format": "currency",
+      "description": "Prepared west region group variance.",
+      "evaluationContext": [
+        "as_of_date",
+        "portfolio"
+      ],
+      "signed": true
+    },
+    "west_projects": {
+      "dataset": "west_summary",
+      "field": "project_count",
+      "label": "Projects",
+      "format": "number",
+      "description": "Prepared west region projects.",
+      "evaluationContext": [
+        "as_of_date",
+        "portfolio"
+      ]
+    },
+    "west_at_risk": {
+      "dataset": "west_summary",
+      "field": "at_risk_count",
+      "label": "At risk",
+      "format": "number",
+      "description": "Prepared west region at risk.",
+      "evaluationContext": [
+        "as_of_date",
+        "portfolio"
+      ]
+    },
+    "portfolio_budget": {
+      "dataset": "portfolio_summary",
+      "field": "budget",
+      "label": "Portfolio budget",
+      "format": "currency",
+      "description": "Prepared portfolio budget.",
+      "evaluationContext": [
+        "as_of_date",
+        "portfolio"
+      ]
+    },
+    "portfolio_forecast": {
+      "dataset": "portfolio_summary",
+      "field": "forecast",
+      "label": "Portfolio forecast",
+      "format": "currency",
+      "description": "Prepared portfolio forecast.",
+      "evaluationContext": [
+        "as_of_date",
+        "portfolio"
+      ]
+    },
+    "portfolio_variance": {
+      "dataset": "portfolio_summary",
+      "field": "variance",
+      "label": "Portfolio variance",
+      "format": "currency",
+      "description": "Prepared portfolio variance.",
+      "evaluationContext": [
+        "as_of_date",
+        "portfolio"
+      ],
+      "signed": true
+    },
+    "portfolio_projects": {
+      "dataset": "portfolio_summary",
+      "field": "project_count",
+      "label": "Projects",
+      "format": "number",
+      "description": "Prepared projects.",
+      "evaluationContext": [
+        "as_of_date",
+        "portfolio"
+      ]
+    },
+    "portfolio_at_risk": {
+      "dataset": "portfolio_summary",
+      "field": "at_risk_count",
+      "label": "At risk",
+      "format": "number",
+      "description": "Prepared at risk.",
+      "evaluationContext": [
+        "as_of_date",
+        "portfolio"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "delivery_snapshot",
+      "label": "Reviewed synthetic delivery operations snapshot",
+      "path": "prepared-data.json",
+      "cutoff": "2026-11-28",
+      "description": "Deterministic synthetic fixture generated by generate_fixture.py; no production claims."
+    }
+  ]
+}
