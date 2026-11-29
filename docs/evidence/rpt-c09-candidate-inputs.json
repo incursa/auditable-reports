@@ -16,15 +16,15 @@
   },
   "consumers": {
     "auditableReportsVsce": "8293b28a1849d7b022eb02607101b05286b00ede",
-    "businessMetrics": "ff81ab88e63fc6f4d20d13ebc408822eceaf7f8b"
+    "businessMetrics": "9a65749a9b397cc29adc879d52f9f468e7c1ebcd"
   },
   "standard": {
     "version": "0.1.0-rc.1",
     "sourceCommit": "afb4885980bdcbe250bb18fd07948c8999450330",
-    "manifestSha256": "22ef8a",
-    "schemaSha256": "27fbfe",
-    "payloadSha256": "0643a8",
-    "corpusSha256": "b4ab67"
+    "manifestSha256": "22ef8a5347aaa2b430ff5fbca8495f54a0e078ffbcc12d92d9f38389a47fbe98",
+    "schemaSha256": "27fbfef7d11743adaa5f95b14e16b9f9e71fd9de522e3a9f7e22e62c12e88ddb",
+    "payloadSha256": "0643a8067ed5684dcbaa29da5c9a206af813c142d1a7620bce2a81bddedd4b92",
+    "corpusSha256": "b4ab6783a4693069a9eb5f0f96f01f49ae70bf56bb10ba9d9499a5e9c4b554a2"
   },
   "businessMetricsArtifact": {
     "kind": "synthetic-independent-producer-proof",

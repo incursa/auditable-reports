@@ -41,7 +41,8 @@ recorded below after GitHub qualification.
 | Artifact parity | #8 | `4ec3322747e31cce3d9e1ff1704f674aef8bee98` |
 | Versioned schema | #9 | `ed7fbed1154dca01a9618c2a5a1c6263857b1147` |
 | Portable checks | #10 | `7212e11c4a88c00e17ea28e9887f24b15f2c975b` |
-| Business Metrics correction | incursa/business-metrics#1 | `ff81ab88e63fc6f4d20d13ebc408822eceaf7f8b` |
+| Integrated closeout candidate | [#11](https://github.com/incursa/auditable-reports/pull/11) | `f30d2eb041b8da1ee1f9dbc08950ed565f63c0b6` qualification baseline |
+| Business Metrics correction | [incursa/business-metrics#1](https://github.com/incursa/business-metrics/pull/1) | `9a65749a9b397cc29adc879d52f9f468e7c1ebcd` |
 
 ## Specification state
 
@@ -95,8 +96,13 @@ workbook structure remain target-specific.
 | Portability CI run `46208907766` | Success on Windows and Ubuntu. |
 | Business Metrics independent artifact validation | Pass against Auditable Reports v1 schema; exact artifact digest recorded above. |
 | Tooling dependency audit | `npm audit` reports zero known vulnerabilities after pinning AJV 8.20.0 and Puppeteer Core 25.19.0; the declared Node floor is aligned to the latter at 22.12.0. |
-| Integrated candidate final-head CI | Pending. |
+| Integrated candidate CI run `46239273949` | Success on qualification baseline `f30d2eb041b8da1ee1f9dbc08950ed565f63c0b6`: 5 Node schema cases and 78 Python tests on both Windows and Ubuntu; PowerShell parsing, artifact/HTML validation, and Linux renderer syntax checks passed. |
 | SpecAttest core validation | `val_f5234ba1aac74769aa1d32da2d8beaac`, zero findings. |
+
+The adversarial closeout pass found that proof blocks could omit `sourceId` and
+emit schema-invalid cards, charts, or tables. The integrated candidate now
+fails those inputs before emission, revalidates every emitted data item's source
+against the manifest, and includes independent negative regression cases.
 
 ## Consequential owner choice
 
