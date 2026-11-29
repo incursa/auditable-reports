@@ -15,6 +15,13 @@ artifact schema, artifact/reference validation, exact prepared values, and
 portable Windows/Linux contract checks. Treat the common logical model and
 cross-target presentation profiles as proved experiments, not production API.
 
+Adopt no new direct .NET dependency in Auditable Reports. Published
+`Incursa.Tabular 2.2.0` is qualified for an upstream `net10.0` producer and
+preserves the exact decimal reference value `110`; the compiler continues to
+consume canonical artifact JSON. `Incursa.Tabular.Transforms 2.2.0` is not
+adoptable because its published runtime requires `Incursa.Tabular` assembly
+version `2.2.0.0`, while the published core DLL is version `0.2.0.0`.
+
 Do not claim a supported end-to-end interactive report distribution yet. The
 installed Data Analytics 1.2.2 bundle does not contain the adapter entry point
 that Auditable Reports invokes, and its current 390 px representation exceeds
@@ -29,6 +36,10 @@ It records the main base, component PR heads, VS Code consumer revision,
 Business Metrics correction, independent artifact digest, and Standard
 `0.1.0-rc.1` tuple. The integrated pull request and its final-head CI run are
 recorded below after GitHub qualification.
+
+The shared-foundation package inventory, hashes, closure, and runtime results
+are recorded separately in
+[`docs/evidence/rpt-c09-shared-foundation-adoption.json`](evidence/rpt-c09-shared-foundation-adoption.json).
 
 | Input | Pull request | Head |
 | --- | --- | --- |
@@ -65,6 +76,7 @@ promoted or published.
 | Bounded proof | A realistic 1,200-row delivery report shares prepared content across responsive and paginated profiles, with grouping, subtotals, repeated table/page content, physical pagination, and deterministic materialized output. |
 | Bounded proof | RDL, Crystal, Power BI semantic models, and Vega-Lite informed a model-plus-profiles design. The proof rejects one universal geometry or interaction definition. |
 | Bounded proof | Business Metrics emits the already calculated decimal value `110` plus definition, dataset, unit, scope, hash, source fingerprint, and calculation policy. Auditable Reports v1 schema independently accepts artifact SHA-256 `42eda87541f7dc34e8f5db620277d9aaf776c9506f9700fd36a6e611d98b85d8`; no renderer recomputation is present. |
+| Qualified upstream option | Published `Incursa.Tabular 2.2.0` package-only consumption passes an independent exact-decimal row case. It is an optional producer implementation, not part of the compiler or renderer. |
 
 The print adapters share evaluated content, identity, reading order, exact
 values, provenance references, groups, and visualization intent with HTML.
@@ -86,6 +98,12 @@ workbook structure remain target-specific.
 - Business Metrics' broader Standard projection currently fails its pinned
   native-schema check; that separately owned RC1 reconciliation is not hidden by
   the passing report-artifact validation.
+- `Incursa.Tabular.Transforms 2.2.0` restores and compiles but fails at runtime
+  because the published core assembly version is incoherent. Profiling,
+  TimeSeries, DuckDB, Reconciliation, DataPackages, DataIntegration, and
+  Business Metrics were present in merged source but were not published
+  packages at qualification time. They remain upstream gaps, not source-linked
+  Auditable Reports dependencies.
 - No packages were published and no release or deployment was performed.
 
 ## Verification ledger
@@ -100,6 +118,8 @@ workbook structure remain target-specific.
 | Tooling dependency audit | `npm audit` reports zero known vulnerabilities after pinning AJV 8.20.0 and Puppeteer Core 25.19.0; the declared Node floor is aligned to the latter at 22.12.0. |
 | Integrated candidate CI run `46239273949` | Success on qualification baseline `f30d2eb041b8da1ee1f9dbc08950ed565f63c0b6`: 5 Node schema cases and 78 Python tests on both Windows and Ubuntu; PowerShell parsing, artifact/HTML validation, and Linux renderer syntax checks passed. |
 | SpecAttest core validation | `val_cb550f4e01514a2192b95cb9e47662b5`, 169 draft requirements, zero findings, exact Standard `0.1.0-rc.1` pin. |
+| Published Tabular package-only reference | Pass: exact decimal `110`, one row, `Incursa.Tabular 2.2.0`; closure pins `Incursa.Types.Primitives 2026.11.28.926`. |
+| Published Transforms package-only reference | Fail as expected for release qualification: `FileNotFoundException` for `Incursa.Tabular, Version=2.2.0.0`; exact package hashes are in the adoption record. |
 
 The adversarial closeout pass found that proof blocks could omit `sourceId` and
 emit schema-invalid cards, charts, or tables. The integrated candidate now
@@ -122,6 +142,8 @@ Choose one renderer disposition:
 Restoring an undocumented cache-only script is not a release option. A shared
 renderer owner may later supply the same immutable contract, but the closeout
 must not invent a competing permanent abstraction while waiting.
+The separately owned recommendation is
+[`docs/renderer-distribution-recommendation-2026-11-29.md`](renderer-distribution-recommendation-2026-11-29.md).
 
 ## Merge and release proposal
 

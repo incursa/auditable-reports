@@ -1,0 +1,43 @@
+{
+  "recordedAt": "2026-11-29",
+  "tabularSource": {
+    "repository": "incursa/tabular-dotnet",
+    "mergedMain": "233c2cfb29fdc73aa0362332dfd9b1f7fae94d2d",
+    "pullRequest": 40,
+    "pullRequestHead": "8817d661926ae97a5660ae6ad141ddaac26c16e5",
+    "treeEquivalentAfterSquash": true,
+    "releaseTag": "v2.2.0",
+    "workflowRun": 46238353640
+  },
+  "publishedQualification": {
+    "targetFramework": "net10.0",
+    "packages": [
+      { "id": "Incursa.Tabular", "version": "2.2.0", "sha256": "8a70a61eefba0d6c31e4bdc1867a4a518607a314a13ad820477a96778b00674c", "assemblyVersion": "0.2.0.0", "runtimeResult": "pass" },
+      { "id": "Incursa.Tabular.Pipelines", "version": "2.2.0", "sha256": "b33a89daa0ea9dca46607806e21c5baf741dc8f65537c46491272d72481bee8e" },
+      { "id": "Incursa.Tabular.Transforms", "version": "2.2.0", "sha256": "2fa52e36ef670ef939734263e46b0dcefe82468c56f18e8400f98775f545b68a", "assemblyVersion": "2.2.0.0", "runtimeResult": "fail: requires Incursa.Tabular assembly version 2.2.0.0" },
+      { "id": "Incursa.Types.Primitives", "version": "2026.11.28.926", "sha256": "553dc31552c3aa45b9791af0460ef75d40f3c18a93cf79258f0c310095c598eb", "source": "nuget.org" }
+    ],
+    "coreReferenceCase": "PASS exact-prepared-value=110 rows=1",
+    "transformsReferenceCase": "FileNotFoundException: Incursa.Tabular, Version=2.2.0.0",
+    "dependencyClosure": [
+      "Incursa.Tabular/2.2.0",
+      "Incursa.Tabular.Pipelines/2.2.0",
+      "Incursa.Tabular.Transforms/2.2.0",
+      "Incursa.Types.Primitives/2026.11.28.926"
+    ]
+  },
+  "notPublishedAtQualification": [
+    "Incursa.Tabular.Profiling",
+    "Incursa.Tabular.TimeSeries",
+    "Incursa.Tabular.Query.DuckDB",
+    "Incursa.Tabular.Reconciliation",
+    "Incursa.DataPackages",
+    "Incursa.DataIntegration",
+    "Incursa.BusinessMetrics"
+  ],
+  "adoption": {
+    "auditableReportsDirectPackageReferences": [],
+    "preparedDataProducerRecommendation": "Incursa.Tabular 2.2.0 may be used by upstream net10.0 producers for exact prepared rows; emit canonical artifact JSON before the Auditable Reports boundary.",
+    "deferred": "Transforms is runtime-incoherent; all other evaluated extension families are unpublished. No source reference or duplicate local abstraction is accepted."
+  }
+}
