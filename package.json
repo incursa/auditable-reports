@@ -16,7 +16,7 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "test:artifact-schema": "node --test tests/artifact-schema.test.mjs",
+    "test:artifact-schema": "node --test tests/artifact-schema.test.mjs tests/common-report-model-qualification.test.mjs",
     "validate:artifacts": "node scripts/validate-artifact-schema.mjs"
   },
   "devDependencies": {
