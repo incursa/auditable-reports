@@ -20,7 +20,7 @@
 
 | Authority | Current state | Qualification consequence |
 | --- | --- | --- |
-| Auditable Reports | Public Apache-2.0 repository; `main` is `56ba82caf5adc51dbbcdcf7130429d7a5122c299`; no open pull requests | PR #11 integrated the compiler, schema, source/reference parity, portability, prepared-data, and report-scenario candidates. Current-main CI run `46323568484` and CodeQL run `46323574464` succeeded. |
+| Auditable Reports | Public Apache-2.0 repository; `main` is `56ba82caf5adc51dbbcdcf7130429d7a5122c299`; no other open pull requests before this reconciliation PR | PR #11 integrated the compiler, schema, source/reference parity, portability, prepared-data, and report-scenario candidates. Current-main CI run `46323568484` and CodeQL run `46323574464` succeeded. |
 | Business Metrics | Internal repository; `main` is `bb87c222b1436d15e5813c9429cb7e5a7a961591`; no open pull requests | PRs #1, #2, and #3 are merged. The repository is no longer an unmerged bootstrap candidate. |
 | Business Metrics packages | Tags `v0.1.0` (`76e40cadae37b6de39ed5d67330378646ac9d603`) and `v0.1.1` (`bb87c222b1436d15e5813c9429cb7e5a7a961591`) | Protected run `46432548529` published `Incursa.BusinessMetrics` and `Incursa.BusinessMetrics.Tabular` 0.1.0; its later tag step failed, but the tag now resolves to the release merge. Protected run `46709237307` qualified, promoted, verified, and tagged the allowlisted `Incursa.BusinessMetrics.Tabular` 0.1.1 package. |
 | Current adapter contract | `Incursa.BusinessMetrics.Tabular` 0.1.1 depends exactly on `Incursa.BusinessMetrics` 0.1.0 and supports `Incursa.Tabular` `[2.3.1,3.0.0)` | Publication and package qualification do not approve Business Metrics draft specifications, select a production host, or prove a renderer. |
