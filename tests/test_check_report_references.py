@@ -12,11 +12,18 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "skill" / "create-auditable-reports" / "scripts"
 CHECKER = SCRIPTS / "check_report.py"
 ARTIFACT = ROOT / "skill" / "create-auditable-reports" / "assets" / "examples" / "project-health" / "artifact.json"
+PROOF_ROOT = ROOT / "prototypes" / "common-report-model"
+PROOF = PROOF_ROOT / "prove_model.py"
+PROOF_FIXTURE = PROOF_ROOT / "fixtures" / "basic"
 sys.path.insert(0, str(SCRIPTS))
 SPEC = importlib.util.spec_from_file_location("check_report_references", CHECKER)
 assert SPEC and SPEC.loader
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
+PROOF_SPEC = importlib.util.spec_from_file_location("prove_common_report_model_for_reference_parity", PROOF)
+assert PROOF_SPEC and PROOF_SPEC.loader
+PROOF_MODULE = importlib.util.module_from_spec(PROOF_SPEC)
+PROOF_SPEC.loader.exec_module(PROOF_MODULE)
 
 
 class ArtifactReferenceParityTests(unittest.TestCase):
@@ -39,6 +46,14 @@ class ArtifactReferenceParityTests(unittest.TestCase):
         for path in artifact_paths:
             with self.subTest(path=path.relative_to(ROOT)):
                 artifact = json.loads(path.read_text(encoding="utf-8"))
+                self.assertEqual([], MODULE.validate_artifact_references(artifact))
+
+    def test_supported_common_report_profiles_have_reference_parity(self) -> None:
+        definition = json.loads((PROOF_FIXTURE / "definition.json").read_text(encoding="utf-8"))
+        prepared = json.loads((PROOF_FIXTURE / "prepared-data.json").read_text(encoding="utf-8"))
+        for profile in ("responsive", "paginated"):
+            with self.subTest(profile=profile):
+                artifact = PROOF_MODULE.compile_artifact(definition, prepared, profile)
                 self.assertEqual([], MODULE.validate_artifact_references(artifact))
 
     def test_metric_strip_missing_card_identifies_block_and_card(self) -> None:
